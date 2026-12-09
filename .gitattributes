@@ -1,0 +1,5 @@
+# Jednotné konce řádků (LF) i na Windows – důležité pro skripty v Dockeru
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary

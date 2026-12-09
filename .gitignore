@@ -1,0 +1,18 @@
+# Prostředí a citlivé údaje
+.env
+
+# Závislosti
+/vendor/
+/node_modules/
+
+# Cache a logy
+*.log
+.phpunit.result.cache
+.sass-cache/
+
+# IDE a systém
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
