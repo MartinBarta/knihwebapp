@@ -23,4 +23,24 @@ Webová aplikace pro evidenci knih s veřejnou a administrační částí.
 
 ## Spuštění
 
-> Návod ke spuštění bude doplněn s konfigurací Dockeru.
+Potřebujete jen [Docker](https://www.docker.com/) s docker-compose.
+
+```bash
+docker compose up -d --build
+```
+
+| Služba | Adresa |
+|---|---|
+| Aplikace | http://localhost:8080 |
+| Adminer (správa DB) | http://localhost:8081 – server `db`, uživatel/heslo `knihovna` |
+
+Výchozí nastavení funguje bez další konfigurace. Porty nebo přístupy k databázi lze změnit
+zkopírováním `.env.example` do `.env`.
+
+Zastavení: `docker compose down` (s parametrem `-v` se smaže i databáze).
+
+### Bez Dockeru
+
+Aplikace běží na libovolném Apache s PHP 8.3 a rozšířením `pdo_mysql`.
+DocumentRoot nastavte na složku `public/` a povolte `mod_rewrite`.
+Přístup k databázi se předává proměnnými prostředí `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
