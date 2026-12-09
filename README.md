@@ -39,6 +39,17 @@ zkopírováním `.env.example` do `.env`.
 
 Zastavení: `docker compose down` (s parametrem `-v` se smaže i databáze).
 
+### Databáze
+
+Při prvním spuštění se automaticky vytvoří tabulky a vloží ukázková data
+(skripty ve složce `docker/db/`). Pro obnovení do výchozího stavu:
+
+```bash
+docker compose down -v && docker compose up -d
+```
+
+**Přihlášení do administrace:** uživatel `admin`, heslo `knihovna`.
+
 ### Bez Dockeru
 
 Aplikace běží na libovolném Apache s PHP 8.3 a rozšířením `pdo_mysql`.
