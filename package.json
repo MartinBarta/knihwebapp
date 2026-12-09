@@ -1,0 +1,12 @@
+{
+  "name": "knihwebapp",
+  "private": true,
+  "description": "Frontend build – kompilace SCSS do public/css/app.css",
+  "scripts": {
+    "build:css": "sass assets/scss/app.scss public/css/app.css --style=compressed --no-source-map",
+    "watch:css": "sass assets/scss/app.scss public/css/app.css --watch"
+  },
+  "devDependencies": {
+    "sass": "^1.109.0"
+  }
+}

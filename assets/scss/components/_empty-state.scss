@@ -1,0 +1,23 @@
+@use '../abstracts' as *;
+
+// Hláška místo prázdné tabulky
+.empty-state {
+  padding: $space-7 $space-5;
+  text-align: center;
+  color: $color-text-muted;
+  background-color: $color-surface;
+  border: 1px dashed $color-border-strong;
+  border-radius: $radius;
+
+  p {
+    margin-inline: auto;
+  }
+
+  &__title {
+    margin-bottom: $space-2;
+    font-family: $font-heading;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $color-text;
+  }
+}

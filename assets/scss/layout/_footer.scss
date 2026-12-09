@@ -1,0 +1,8 @@
+@use '../abstracts' as *;
+
+.site-footer {
+  padding-block: $space-5;
+  font-size: 0.875rem;
+  color: $color-text-muted;
+  border-top: 1px solid $color-border;
+}

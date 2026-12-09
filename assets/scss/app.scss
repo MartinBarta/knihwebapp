@@ -1,0 +1,16 @@
+// Hlavní soubor stylů – kompiluje se do public/css/app.css (npm run build:css)
+
+// Základ
+@use 'base/reset';
+@use 'base/typography';
+
+// Rozvržení stránky
+@use 'layout/page';
+@use 'layout/header';
+@use 'layout/footer';
+
+// Komponenty
+@use 'components/page-header';
+@use 'components/table';
+@use 'components/empty-state';
+@use 'components/error-page';

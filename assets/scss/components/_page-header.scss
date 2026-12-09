@@ -1,0 +1,16 @@
+@use '../abstracts' as *;
+
+// Nadpis stránky s doplňujícím textem (a později i akcemi, např. tisk)
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $space-3 $space-5;
+  margin-bottom: $space-5;
+
+  &__meta {
+    margin-top: $space-1;
+    color: $color-text-muted;
+  }
+}

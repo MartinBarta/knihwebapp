@@ -6,10 +6,12 @@
  */
 ?>
 <div class="page-header">
-    <h1>Seznam knih</h1>
-    <?php if ($books !== []): ?>
-        <p class="page-header__meta">V evidenci je <?= e(plural(count($books), 'kniha', 'knihy', 'knih')) ?>.</p>
-    <?php endif; ?>
+    <div>
+        <h1>Seznam knih</h1>
+        <?php if ($books !== []): ?>
+            <p class="page-header__meta">V evidenci je <?= e(plural(count($books), 'kniha', 'knihy', 'knih')) ?>.</p>
+        <?php endif; ?>
+    </div>
 </div>
 
 <?php if ($books === []): ?>

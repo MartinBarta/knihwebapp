@@ -1,0 +1,40 @@
+@use '../abstracts' as *;
+
+.error-page {
+  max-width: 40rem;
+  margin: $space-7 auto;
+  text-align: center;
+
+  p {
+    margin-inline: auto;
+    margin-top: $space-3;
+  }
+
+  &__status {
+    font-family: $font-heading;
+    font-size: clamp(4rem, 3rem + 5vw, 6rem);
+    font-weight: 700;
+    line-height: 1;
+    color: $color-primary;
+  }
+
+  &__debug {
+    margin-top: $space-6;
+    text-align: left;
+
+    summary {
+      cursor: pointer;
+      color: $color-text-muted;
+    }
+
+    pre {
+      margin-top: $space-3;
+      padding: $space-4;
+      overflow-x: auto;
+      font-size: 0.8125rem;
+      color: $color-surface;
+      background-color: $color-text;
+      border-radius: $radius;
+    }
+  }
+}

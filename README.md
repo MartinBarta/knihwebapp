@@ -59,9 +59,21 @@ Aplikace běží na libovolném Apache s PHP 8.3 a rozšířením `pdo_mysql`.
 3. Spusťte SQL skripty z `docker/db/` ve své databázi.
 4. Přístup k databázi předejte proměnnými prostředí `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
 
+## Styly (SCSS)
+
+Zdrojové styly jsou v `assets/scss/`, zkompilované CSS je přímo v repozitáři (`public/css/app.css`),
+takže pro spuštění aplikace Node.js potřeba není. Jen při úpravě stylů:
+
+```bash
+npm install
+npm run watch:css   # průběžná kompilace při vývoji
+npm run build:css   # finální minifikované CSS
+```
+
 ## Struktura projektu
 
 ```
+assets/scss/        zdrojové styly (proměnné, základ, layout, komponenty)
 config/routes.php   přehled všech adres aplikace
 public/             jediná složka dostupná z webu (index.php, CSS, JS)
 src/Core/           router, připojení k DB, vykreslování šablon

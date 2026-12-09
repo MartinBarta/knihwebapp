@@ -12,6 +12,18 @@ function e(mixed $value): string
 }
 
 /**
+ * Cesta k souboru ve složce public/ s verzí podle data změny,
+ * aby prohlížeč po úpravě CSS/JS nenačítal starou verzi z cache.
+ */
+function asset(string $path): string
+{
+    $file = dirname(__DIR__) . '/public/' . ltrim($path, '/');
+    $version = is_file($file) ? filemtime($file) : null;
+
+    return '/' . ltrim($path, '/') . ($version ? '?v=' . $version : '');
+}
+
+/**
  * České skloňování podle počtu: plural(1, 'kniha', 'knihy', 'knih') → „1 kniha“,
  * 3 → „3 knihy“, 5 → „5 knih“.
  */

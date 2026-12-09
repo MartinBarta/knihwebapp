@@ -1,0 +1,64 @@
+@use '../abstracts' as *;
+
+// Obal tabulky – na úzkém displeji jde tabulka posunout do strany,
+// místo aby rozbila celou stránku
+.table-wrapper {
+  overflow-x: auto;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  box-shadow: $shadow;
+}
+
+.book-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: $space-3 $space-4;
+    text-align: left;
+    vertical-align: top;
+
+    @include from('md') {
+      padding-inline: $space-5;
+    }
+  }
+
+  thead th {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: $color-text-muted;
+    white-space: nowrap;
+    background-color: $color-bg;
+    border-bottom: 1px solid $color-border-strong;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid $color-border;
+    transition: background-color $transition;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &:hover {
+      background-color: $color-primary-soft;
+    }
+  }
+
+  // Název knihy je hlavní informace řádku
+  tbody td:first-child {
+    font-weight: 600;
+  }
+
+  // Roky zarovnané doprava a se stejně širokými číslicemi
+  &__year {
+    width: 1%;
+    text-align: right !important;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+}

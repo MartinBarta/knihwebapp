@@ -1,0 +1,63 @@
+@use '../abstracts' as *;
+
+.site-header {
+  background-color: $color-surface;
+  border-bottom: 1px solid $color-border;
+  box-shadow: $shadow-sm;
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-3 $space-5;
+    min-height: 4rem;
+    padding-block: $space-3;
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    font-family: $font-heading;
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: $color-text;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+
+  &__logo-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    color: $color-primary;
+  }
+}
+
+.site-nav {
+  display: flex;
+  gap: $space-1;
+
+  a {
+    padding: $space-2 $space-3;
+    font-weight: 500;
+    color: $color-text-muted;
+    text-decoration: none;
+    border-radius: $radius-sm;
+    transition: color $transition, background-color $transition;
+
+    &:hover {
+      color: $color-text;
+      background-color: $color-bg;
+    }
+
+    // Aktuální stránka
+    &[aria-current='page'] {
+      color: $color-primary;
+      background-color: $color-primary-soft;
+    }
+  }
+}

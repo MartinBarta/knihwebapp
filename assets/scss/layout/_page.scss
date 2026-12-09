@@ -1,0 +1,47 @@
+@use '../abstracts' as *;
+
+// Patička vždy dole i u krátkých stránek
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+// Společná šířka obsahu pro hlavičku, obsah i patičku
+.container {
+  width: 100%;
+  max-width: $container-width;
+  margin-inline: auto;
+  padding-inline: $space-4;
+
+  @include from('md') {
+    padding-inline: $space-6;
+  }
+}
+
+.site-main {
+  flex: 1;
+  padding-block: $space-6 $space-8;
+
+  @include from('md') {
+    padding-block: $space-7 $space-8;
+  }
+}
+
+// Odkaz „Přeskočit na obsah“ – viditelný jen při ovládání klávesnicí
+.skip-link {
+  position: absolute;
+  top: $space-2;
+  left: $space-2;
+  z-index: 100;
+  padding: $space-2 $space-4;
+  color: $color-surface;
+  background-color: $color-text;
+  border-radius: $radius-sm;
+  transform: translateY(-200%);
+
+  &:focus {
+    color: $color-surface;
+    transform: translateY(0);
+  }
+}
