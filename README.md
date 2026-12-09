@@ -53,5 +53,19 @@ docker compose down -v && docker compose up -d
 ### Bez Dockeru
 
 Aplikace běží na libovolném Apache s PHP 8.3 a rozšířením `pdo_mysql`.
-DocumentRoot nastavte na složku `public/` a povolte `mod_rewrite`.
-Přístup k databázi se předává proměnnými prostředí `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
+
+1. `composer install` (vygeneruje autoloader; v Dockeru proběhne automaticky)
+2. DocumentRoot nastavte na složku `public/` a povolte `mod_rewrite`.
+3. Spusťte SQL skripty z `docker/db/` ve své databázi.
+4. Přístup k databázi předejte proměnnými prostředí `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
+
+## Struktura projektu
+
+```
+config/routes.php   přehled všech adres aplikace
+public/             jediná složka dostupná z webu (index.php, CSS, JS)
+src/Core/           router, připojení k DB, vykreslování šablon
+src/Controller/     zpracování požadavků jednotlivých stránek
+templates/          HTML šablony
+docker/             konfigurace Dockeru a SQL skripty databáze
+```

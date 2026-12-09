@@ -3,39 +3,44 @@
 declare(strict_types=1);
 
 /*
- * Dočasná testovací stránka: ověří, že běží PHP a funguje připojení k databázi.
- * V dalších krocích ji nahradí front controller aplikace.
+ * Front controller – všechny požadavky (kromě existujících souborů jako CSS a JS)
+ * přesměruje .htaccess sem. Odtud se podle URL zavolá správný controller.
  */
 
-$dsn = sprintf(
-    'mysql:host=%s;dbname=%s;charset=utf8mb4',
-    getenv('DB_HOST') ?: 'localhost',
-    getenv('DB_NAME') ?: 'knihovna'
-);
+use App\Core\Database;
+use App\Core\HttpException;
+use App\Core\Router;
+use App\Core\View;
+
+$root = dirname(__DIR__);
+require $root . '/vendor/autoload.php';
+
+$debug = (bool) getenv('APP_DEBUG');
+
+$view = new View($root . '/templates');
+$view->share('currentPath', parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) ?: '/');
+
+$db = Database::fromEnvironment();
+
+$router = new Router(fn (string $class) => new $class($view, $db));
+(require $root . '/config/routes.php')($router);
 
 try {
-    $pdo = new PDO($dsn, getenv('DB_USER') ?: '', getenv('DB_PASSWORD') ?: '', [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+    echo $router->dispatch($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);
+} catch (HttpException $e) {
+    http_response_code($e->getCode());
+    echo $view->render('error', [
+        'title' => $e->getCode() === 404 ? 'Stránka nenalezena' : 'Chyba požadavku',
+        'status' => $e->getCode(),
+        'message' => $e->getMessage(),
     ]);
-    $dbStatus = 'Připojeno – MariaDB ' . $pdo->query('SELECT VERSION()')->fetchColumn();
-    $dbOk = true;
-} catch (PDOException $e) {
-    $dbStatus = 'Chyba připojení: ' . $e->getMessage();
-    $dbOk = false;
+} catch (Throwable $e) {
+    error_log((string) $e);
+    http_response_code(500);
+    echo $view->render('error', [
+        'title' => 'Něco se pokazilo',
+        'status' => 500,
+        'message' => 'Omlouváme se, při zpracování požadavku došlo k chybě. Zkuste to prosím znovu.',
+        'exception' => $debug ? $e : null,
+    ]);
 }
-?>
-<!DOCTYPE html>
-<html lang="cs">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Knihovna – kontrola prostředí</title>
-</head>
-<body>
-    <h1>Knihovna – kontrola prostředí</h1>
-    <ul>
-        <li>PHP: <?= htmlspecialchars(PHP_VERSION) ?></li>
-        <li>Databáze: <?= $dbOk ? '✅' : '❌' ?> <?= htmlspecialchars($dbStatus) ?></li>
-    </ul>
-</body>
-</html>

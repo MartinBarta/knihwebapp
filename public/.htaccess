@@ -1,0 +1,6 @@
+# Všechny požadavky, které nejsou existujícím souborem nebo složkou,
+# zpracuje front controller index.php
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
