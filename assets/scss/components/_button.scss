@@ -38,6 +38,12 @@
     width: 100%;
   }
 
+  // Probíhající odeslání („Ukládám…“) – tlačítko zůstává čitelné, jen nereaguje
+  &[aria-disabled='true'] {
+    cursor: progress;
+    opacity: 0.75;
+  }
+
   &__icon {
     flex-shrink: 0;
     width: 1.125rem;

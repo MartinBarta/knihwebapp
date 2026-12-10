@@ -81,6 +81,18 @@
   }
 }
 
+// Počítadlo znaků pod dlouhým polem (vytváří ho app.js)
+.char-count {
+  margin-top: $space-1;
+  font-size: 0.875rem;
+  color: $color-text-muted;
+
+  &--over {
+    font-weight: 600;
+    color: $color-danger;
+  }
+}
+
 // Více polí vedle sebe na širší obrazovce
 .form-grid {
   display: grid;

@@ -20,67 +20,99 @@ final class BookValidator
     public const MAX_PAGES = 10000;
 
     /**
+     * Chybové hlášky. Stejné hlášky používá i kontrola v prohlížeči (app.js),
+     * aby uživatel viděl stejný text bez ohledu na to, kde chybu odhalíme.
+     *
+     * @return array<string, string> klíč „pole.pravidlo“ → hláška
+     */
+    public static function messages(): array
+    {
+        return [
+            'title.required' => 'Zadejte název knihy.',
+            'title.maxlength' => sprintf('Název může mít nejvýše %d znaků.', self::MAX_TITLE_LENGTH),
+            'author.required' => 'Zadejte autora knihy.',
+            'author.maxlength' => sprintf('Jméno autora může mít nejvýše %d znaků.', self::MAX_AUTHOR_LENGTH),
+            'year_published.required' => 'Zadejte rok vydání.',
+            'year_published.integer' => 'Rok vydání zadejte jako číslo, např. 1936.',
+            'year_published.range' => sprintf('Rok vydání musí být mezi %d a %d.', self::MIN_YEAR, self::maxYear()),
+            'genre.maxlength' => sprintf('Žánr může mít nejvýše %d znaků.', self::MAX_GENRE_LENGTH),
+            'rating.range' => 'Hodnocení musí být číslo od 1 do 5.',
+            'pages.range' => sprintf('Počet stran zadejte jako celé číslo od 1 do %d.', self::MAX_PAGES),
+            'isbn.invalid' => 'ISBN není platné. Zkontrolujte, že má 10 nebo 13 číslic, např. 978-0-306-40615-7.',
+            'annotation.maxlength' => sprintf('Anotace může mít nejvýše %d znaků.', self::MAX_ANNOTATION_LENGTH),
+        ];
+    }
+
+    /**
+     * Nejvyšší povolený rok vydání – kniha nemůže vyjít v budoucnosti.
+     */
+    public static function maxYear(): int
+    {
+        return (int) date('Y');
+    }
+
+    /**
      * @param array<string, mixed> $input např. $_POST nebo jedna kniha z JSON
      */
     public function validate(array $input): ValidationResult
     {
+        $messages = self::messages();
         $data = [];
         $errors = [];
 
         // Název a autor – povinné
         $data['title'] = $this->text($input['title'] ?? null);
         if ($data['title'] === '') {
-            $errors['title'] = 'Zadejte název knihy.';
+            $errors['title'] = $messages['title.required'];
         } elseif (mb_strlen($data['title']) > self::MAX_TITLE_LENGTH) {
-            $errors['title'] = sprintf('Název může mít nejvýše %d znaků.', self::MAX_TITLE_LENGTH);
+            $errors['title'] = $messages['title.maxlength'];
         }
 
         $data['author'] = $this->text($input['author'] ?? null);
         if ($data['author'] === '') {
-            $errors['author'] = 'Zadejte autora knihy.';
+            $errors['author'] = $messages['author.required'];
         } elseif (mb_strlen($data['author']) > self::MAX_AUTHOR_LENGTH) {
-            $errors['author'] = sprintf('Jméno autora může mít nejvýše %d znaků.', self::MAX_AUTHOR_LENGTH);
+            $errors['author'] = $messages['author.maxlength'];
         }
 
         // Rok vydání – povinný, nesmí být v budoucnosti
-        $currentYear = (int) date('Y');
         $year = $this->text($input['year_published'] ?? null);
         $data['year_published'] = ctype_digit($year) ? (int) $year : null;
         if ($year === '') {
-            $errors['year_published'] = 'Zadejte rok vydání.';
+            $errors['year_published'] = $messages['year_published.required'];
         } elseif ($data['year_published'] === null) {
-            $errors['year_published'] = 'Rok vydání zadejte jako číslo, např. 1936.';
-        } elseif ($data['year_published'] < self::MIN_YEAR || $data['year_published'] > $currentYear) {
-            $errors['year_published'] = sprintf('Rok vydání musí být mezi %d a %d.', self::MIN_YEAR, $currentYear);
+            $errors['year_published'] = $messages['year_published.integer'];
+        } elseif ($data['year_published'] < self::MIN_YEAR || $data['year_published'] > self::maxYear()) {
+            $errors['year_published'] = $messages['year_published.range'];
         }
 
         // Nepovinné údaje – prázdná hodnota se uloží jako NULL
         $data['genre'] = $this->optionalText($input['genre'] ?? null);
         if ($data['genre'] !== null && mb_strlen($data['genre']) > self::MAX_GENRE_LENGTH) {
-            $errors['genre'] = sprintf('Žánr může mít nejvýše %d znaků.', self::MAX_GENRE_LENGTH);
+            $errors['genre'] = $messages['genre.maxlength'];
         }
 
         $rating = $this->text($input['rating'] ?? null);
         $data['rating'] = $rating === '' ? null : (ctype_digit($rating) ? (int) $rating : -1);
         if ($data['rating'] !== null && ($data['rating'] < 1 || $data['rating'] > 5)) {
-            $errors['rating'] = 'Hodnocení musí být číslo od 1 do 5.';
+            $errors['rating'] = $messages['rating.range'];
         }
 
         $pages = $this->text($input['pages'] ?? null);
         $data['pages'] = $pages === '' ? null : (ctype_digit($pages) ? (int) $pages : -1);
         if ($data['pages'] !== null && ($data['pages'] < 1 || $data['pages'] > self::MAX_PAGES)) {
-            $errors['pages'] = sprintf('Počet stran zadejte jako celé číslo od 1 do %d.', self::MAX_PAGES);
+            $errors['pages'] = $messages['pages.range'];
         }
 
         $isbn = $this->text($input['isbn'] ?? null);
         $data['isbn'] = $isbn === '' ? null : $this->normalizeIsbn($isbn);
         if ($data['isbn'] !== null && !$this->isValidIsbn($data['isbn'])) {
-            $errors['isbn'] = 'ISBN není platné. Zkontrolujte, že má 10 nebo 13 číslic, např. 978-0-306-40615-7.';
+            $errors['isbn'] = $messages['isbn.invalid'];
         }
 
         $data['annotation'] = $this->optionalText($input['annotation'] ?? null, keepNewlines: true);
         if ($data['annotation'] !== null && mb_strlen($data['annotation']) > self::MAX_ANNOTATION_LENGTH) {
-            $errors['annotation'] = sprintf('Anotace může mít nejvýše %d znaků.', self::MAX_ANNOTATION_LENGTH);
+            $errors['annotation'] = $messages['annotation.maxlength'];
         }
 
         return new ValidationResult($data, $errors);

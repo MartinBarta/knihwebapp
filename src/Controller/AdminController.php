@@ -138,7 +138,8 @@ final class AdminController extends Controller
         }
 
         return $this->render('admin/books/create', [
-            'title' => 'Přidat knihu',
+            // Čtečka obrazovky přečte titulek hned po načtení – chyba je tak slyšet i bez JS
+            'title' => ($errors !== [] ? 'Chyba: ' : '') . 'Přidat knihu',
             'values' => array_map(static fn ($value) => is_string($value) ? $value : '', $values),
             'errors' => $errors,
             'genres' => $this->repository()->genres(),
