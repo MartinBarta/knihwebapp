@@ -11,7 +11,7 @@
     <p class="auth-card__intro">Přidávat a importovat knihy mohou jen přihlášení správci.</p>
 
     <?php if ($error !== null): ?>
-        <div class="alert alert--error" role="alert"><?= e($error) ?></div>
+        <?= $this->partial('alert', ['type' => 'error', 'message' => $error]) ?>
     <?php endif; ?>
 
     <form class="form" method="post" action="/admin/prihlaseni">

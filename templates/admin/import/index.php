@@ -103,7 +103,7 @@ $booksAre = static fn (int $count): string => plural($count, 'kniha', 'knihy', '
     </p>
 
     <?php if ($fileError !== null): ?>
-        <div class="alert alert--error"><?= e($fileError) ?></div>
+        <?= $this->partial('alert', ['type' => 'error', 'message' => $fileError]) ?>
     <?php elseif ($preview !== null): ?>
         <?php if ($preview['new'] > 0): ?>
             <p class="import-card__status">

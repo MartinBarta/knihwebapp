@@ -37,6 +37,38 @@
     });
   });
 
+  /* ---------------------------------------------------------------------
+   * Flash zprávy („Kniha byla přidána“…)
+   *
+   * Zpráva je na stránce už při načtení (po přesměrování), a takové živé
+   * oblasti čtečky obrazovky neohlašují. Text proto vložíme do skryté živé
+   * oblasti až po načtení – čtečka ho přečte, vizuálně se nic nezmění.
+   * Tlačítko × zprávu zavře a fokus vrátí na začátek obsahu.
+   * ------------------------------------------------------------------- */
+  document.querySelectorAll('[data-flash]').forEach((flash) => {
+    const message = flash.querySelector('.alert__message');
+    const announcer = document.createElement('p');
+    announcer.className = 'visually-hidden';
+    announcer.setAttribute('role', message.getAttribute('role'));
+    message.removeAttribute('role');
+    message.setAttribute('aria-hidden', 'true');
+    flash.append(announcer);
+    setTimeout(() => {
+      announcer.textContent = message.textContent.replace(/\s+/g, ' ').trim();
+    }, 300);
+
+    const close = flash.querySelector('[data-flash-close]');
+    close.hidden = false;
+    close.addEventListener('click', () => {
+      const container = flash.parentElement;
+      flash.remove();
+      if (container.children.length === 0) {
+        container.remove();
+      }
+      document.getElementById('obsah')?.focus();
+    });
+  });
+
   // Tisková stránka (data-autoprint) otevře dialog tisku hned po načtení
   if (document.querySelector('[data-autoprint]')) {
     window.addEventListener('load', () => window.print(), { once: true });

@@ -57,7 +57,9 @@ $to = $query->offset() + count($books);
             <thead>
                 <tr>
                     <?= $this->partial('sort-header', ['query' => $query, 'path' => '/admin', 'sort' => 'nazev', 'label' => 'Název']) ?>
-                    <?= $this->partial('sort-header', ['query' => $query, 'path' => '/admin', 'sort' => 'autor', 'label' => 'Autor']) ?>
+                    <?= $this->partial('sort-header', [
+                        'query' => $query, 'path' => '/admin', 'sort' => 'autor', 'label' => 'Autor', 'class' => 'book-table__author',
+                    ]) ?>
                     <?= $this->partial('sort-header', [
                         'query' => $query, 'path' => '/admin', 'sort' => 'rok', 'label' => 'Rok', 'class' => 'book-table__year',
                     ]) ?>
@@ -69,8 +71,12 @@ $to = $query->offset() + count($books);
             <tbody>
                 <?php foreach ($books as $book): ?>
                     <tr>
-                        <td class="book-table__title"><?= e($book['title']) ?></td>
-                        <td><?= e($book['author']) ?></td>
+                        <td class="book-table__title">
+                            <?= e($book['title']) ?>
+                            <?php // Na telefonu je sloupec Autor skrytý – autor se ukáže pod názvem ?>
+                            <span class="book-table__author-inline"><?= e($book['author']) ?></span>
+                        </td>
+                        <td class="book-table__author"><?= e($book['author']) ?></td>
                         <td class="book-table__year"><?= e($book['year_published']) ?></td>
                         <td class="book-table__nowrap book-table__optional-md"><?= $this->partial('rating', ['rating' => $book['rating'], 'compact' => true]) ?></td>
                         <td class="book-table__nowrap book-table__optional-lg">

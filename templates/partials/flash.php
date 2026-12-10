@@ -12,8 +12,6 @@ if ($flashes === []) {
 ?>
 <div class="flash-messages">
     <?php foreach ($flashes as $flash): ?>
-        <div class="alert alert--<?= e($flash['type']) ?>" role="<?= $flash['type'] === 'error' ? 'alert' : 'status' ?>">
-            <?= e($flash['message']) ?>
-        </div>
+        <?= $this->partial('alert', ['type' => $flash['type'], 'message' => $flash['message'], 'dismissible' => true]) ?>
     <?php endforeach; ?>
 </div>

@@ -21,6 +21,12 @@ body {
 
 .site-main {
   flex: 1;
+
+  // Fokus sem přesouvá jen odkaz „Přeskočit na obsah“ – rámeček kolem celé stránky by rušil
+  &:focus {
+    outline: none;
+  }
+
   padding-block: $space-6 $space-8;
 
   @include from('md') {

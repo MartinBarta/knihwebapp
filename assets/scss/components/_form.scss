@@ -7,7 +7,7 @@
   padding: $space-2 $space-3;
   color: $color-text;
   background-color: $color-surface;
-  border: 1px solid $color-border-strong;
+  border: 1px solid $color-input-border;
   border-radius: $radius;
   transition: border-color $transition, box-shadow $transition;
 
@@ -17,11 +17,13 @@
   }
 
   &:hover {
-    border-color: $color-text-muted;
+    border-color: $color-text;
   }
 
   &:focus-visible {
-    outline: none;
+    // Průhledný outline místo „none“: v režimu vysokého kontrastu Windows
+    // stín zmizí, ale outline se vykreslí systémovou barvou
+    outline: 2px solid transparent;
     border-color: $color-focus;
     box-shadow: 0 0 0 3px rgba($color-focus, 0.25);
   }

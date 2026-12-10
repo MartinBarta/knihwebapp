@@ -50,7 +50,7 @@ $pageTitle = isset($title) ? $title . ' | Knihovna' : 'Knihovna';
         </div>
     </header>
 
-    <main id="obsah" class="site-main">
+    <main id="obsah" class="site-main" tabindex="-1">
         <div class="container">
             <?= $this->partial('flash') ?>
             <?= $content ?>
