@@ -1,0 +1,41 @@
+@use '../abstracts' as *;
+
+// Tlačítka – použitelná pro <button> i odkazy <a>
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  min-height: 2.75rem; // dostatečně velká plocha pro dotyk
+  padding: $space-2 $space-5;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: $radius;
+  transition: color $transition, background-color $transition, border-color $transition;
+
+  &--primary {
+    color: $color-surface;
+    background-color: $color-primary;
+
+    &:hover {
+      color: $color-surface;
+      background-color: $color-primary-hover;
+    }
+  }
+
+  &--secondary {
+    color: $color-text;
+    background-color: $color-surface;
+    border-color: $color-border-strong;
+
+    &:hover {
+      color: $color-text;
+      background-color: $color-bg;
+      border-color: $color-text-muted;
+    }
+  }
+}

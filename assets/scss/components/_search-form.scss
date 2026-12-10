@@ -1,0 +1,27 @@
+@use '../abstracts' as *;
+
+.search-form {
+  margin-bottom: $space-5;
+
+  &__label {
+    display: block;
+    margin-bottom: $space-2;
+    font-weight: 600;
+  }
+
+  // Na mobilu pole přes celou šířku a tlačítka pod ním, na širší obrazovce v řadě
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  &__input {
+    flex: 1 1 100%;
+
+    @include from('sm') {
+      flex-basis: 16rem;
+      max-width: 28rem;
+    }
+  }
+}

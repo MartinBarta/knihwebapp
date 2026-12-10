@@ -1,0 +1,52 @@
+@use '../abstracts' as *;
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2 $space-4;
+  margin-top: $space-5;
+
+  &__pages {
+    display: flex;
+    gap: $space-1;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__page,
+  &__step,
+  &__gap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: $space-3;
+    border-radius: $radius;
+  }
+
+  &__page,
+  &__step {
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color $transition;
+
+    &:is(a):hover {
+      background-color: $color-primary-soft;
+    }
+  }
+
+  &__page--current {
+    font-weight: 700;
+    color: $color-surface;
+    background-color: $color-primary;
+  }
+
+  &__step--disabled,
+  &__gap {
+    color: $color-text-muted;
+    opacity: 0.6;
+  }
+}

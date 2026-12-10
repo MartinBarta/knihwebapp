@@ -4,6 +4,7 @@
  *
  * @var array{id: int, title: string, author: string, year_published: int, annotation: ?string,
  *            rating: ?int, genre: ?string, isbn: ?string, pages: ?int} $book
+ * @var string $backUrl odkaz na seznam se zachovaným hledáním a řazením
  */
 
 // Anotace rozdělená na odstavce podle prázdných řádků
@@ -12,7 +13,7 @@ $paragraphs = $book['annotation'] !== null && trim($book['annotation']) !== ''
     : [];
 ?>
 <nav class="back-nav" aria-label="Navigace zpět">
-    <a class="back-link" href="/">
+    <a class="back-link" href="<?= e($backUrl) ?>">
         <span aria-hidden="true">←</span> Zpět na seznam knih
     </a>
 </nav>

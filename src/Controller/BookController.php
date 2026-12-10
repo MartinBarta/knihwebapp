@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Core\HttpException;
+use App\Repository\BookListQuery;
 use App\Repository\BookRepository;
 
 /**
@@ -13,13 +14,25 @@ use App\Repository\BookRepository;
 final class BookController extends Controller
 {
     /**
-     * Výpis knih (název, autor, rok vydání).
+     * Výpis knih (název, autor, rok vydání) s hledáním, řazením a stránkováním.
      */
     public function index(): string
     {
+        $query = BookListQuery::fromArray($_GET);
+        $total = $this->books()->count($query);
+        $pages = max(1, (int) ceil($total / BookListQuery::PER_PAGE));
+
+        // Stránka za koncem výpisu (např. ?strana=99) zobrazí poslední stránku
+        if ($query->page > $pages) {
+            $query = $query->withPage($pages);
+        }
+
         return $this->render('books/index', [
-            'title' => 'Seznam knih',
-            'books' => $this->books()->findAll(),
+            'title' => $query->isSearching() ? 'Hledání „' . $query->search . '“' : 'Seznam knih',
+            'books' => $this->books()->findPage($query),
+            'query' => $query,
+            'total' => $total,
+            'pages' => $pages,
         ]);
     }
 
@@ -38,6 +51,8 @@ final class BookController extends Controller
         return $this->render('books/show', [
             'title' => $book['title'],
             'book' => $book,
+            // Odkaz zpět vrátí uživatele na stejné hledání, řazení a stránku
+            'backUrl' => BookListQuery::fromArray($_GET)->url('/'),
         ]);
     }
 

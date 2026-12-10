@@ -49,6 +49,32 @@
     }
   }
 
+  // Záhlaví, podle kterého lze řadit
+  .sort-link {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-1;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-text;
+    }
+
+    &--active {
+      color: $color-primary;
+    }
+
+    &__icon {
+      font-size: 0.875rem;
+      opacity: 0.5;
+    }
+
+    &--active &__icon {
+      opacity: 1;
+    }
+  }
+
   // Název knihy je hlavní informace řádku a vede na detail
   &__link {
     font-weight: 600;

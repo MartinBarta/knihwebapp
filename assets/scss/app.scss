@@ -11,7 +11,11 @@
 @use 'layout/footer';
 
 // Komponenty
+@use 'components/button';
+@use 'components/form';
 @use 'components/page-header';
+@use 'components/search-form';
+@use 'components/pagination';
 @use 'components/back-link';
 @use 'components/table';
 @use 'components/rating';
