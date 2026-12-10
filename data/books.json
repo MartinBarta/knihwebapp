@@ -1,0 +1,245 @@
+[
+    {
+        "title": "Válka s mloky",
+        "author": "Karel Čapek",
+        "year_published": 1936,
+        "genre": "Sci-fi",
+        "rating": 5,
+        "pages": 288,
+        "annotation": "Kapitán van Toch objeví v Tichomoří inteligentní mloky a začne s nimi obchodovat. Z levné pracovní síly se postupně stane síla, která ohrozí celé lidstvo. Satirický román o chamtivosti, propagandě a slepotě vůči blížícímu se nebezpečí."
+    },
+    {
+        "title": "Babička",
+        "author": "Božena Němcová",
+        "year_published": 1855,
+        "genre": "Román",
+        "rating": 4,
+        "pages": 256,
+        "annotation": "Obrazy venkovského života v údolí pod Ratibořicemi viděné očima dětí, které k sobě přijmou babičku. Klidné vyprávění o ročních obdobích, zvycích a moudrosti obyčejných lidí."
+    },
+    {
+        "title": "Osudy dobrého vojáka Švejka za světové války",
+        "author": "Jaroslav Hašek",
+        "year_published": 1921,
+        "genre": "Satira",
+        "rating": 5,
+        "pages": 752,
+        "annotation": "Prostý pražský obchodník se psy Josef Švejk se dostane do soukolí rakousko-uherské armády. Svou zdánlivou prostoduchostí a nekonečnými historkami odhaluje absurditu války i byrokracie."
+    },
+    {
+        "title": "Ostře sledované vlaky",
+        "author": "Bohumil Hrabal",
+        "year_published": 1965,
+        "genre": "Novela",
+        "rating": 4,
+        "pages": 112,
+        "annotation": "Mladý výpravčí Miloš Hrma prožívá na malé železniční stanici v době okupace své dospívání, nejistotu i první lásku. Krátká novela, ve které se všední humor mísí s tragédií."
+    },
+    {
+        "title": "Nesnesitelná lehkost bytí",
+        "author": "Milan Kundera",
+        "year_published": 1984,
+        "genre": "Román",
+        "rating": null,
+        "pages": 320,
+        "annotation": "Příběh chirurga Tomáše, fotografky Terezy a malířky Sabiny na pozadí pražského jara a sovětské okupace. Román se zamýšlí nad láskou, věrností a tím, zda má lidský život váhu."
+    },
+    {
+        "title": "R.U.R.",
+        "author": "Karel Čapek",
+        "year_published": 1920,
+        "genre": "Drama",
+        "rating": 5,
+        "pages": 112,
+        "annotation": "Továrna vyrábí umělé lidi, kteří za člověka vykonají veškerou práci. Když roboti získají vědomí vlastní síly, obrátí se proti svým tvůrcům. Hra, které svět vděčí za slovo robot."
+    },
+    {
+        "title": "Krakatit",
+        "author": "Karel Čapek",
+        "year_published": 1924,
+        "genre": "Sci-fi",
+        "rating": 4,
+        "pages": 296,
+        "annotation": "Inženýr Prokop vynalezne výbušninu nevídané síly a o její tajemství začnou usilovat lidé, kterým jde o moc. Horečnatý příběh o odpovědnosti vědce za to, jak bude jeho objev použit."
+    },
+    {
+        "title": "Bílá nemoc",
+        "author": "Karel Čapek",
+        "year_published": 1937,
+        "genre": "Drama",
+        "rating": 5,
+        "pages": 104,
+        "annotation": "Světem se šíří nevyléčitelná nemoc a jediný lékař, který zná lék, ho odmítá dát mocným, dokud nezastaví válku. Drama o svědomí jednotlivce tváří v tvář diktatuře."
+    },
+    {
+        "title": "Saturnin",
+        "author": "Zdeněk Jirotka",
+        "year_published": 1942,
+        "genre": "Humor",
+        "rating": 5,
+        "pages": 232,
+        "annotation": "Vypravěč si najme sluhu Saturnina, jehož dokonalé vystupování skrývá zálibu v dobrodružství a vtipných kouscích. Pobyt na venkovském sídle se tak promění v řadu nečekaných situací."
+    },
+    {
+        "title": "Bylo nás pět",
+        "author": "Karel Poláček",
+        "year_published": 1946,
+        "genre": "Humor",
+        "rating": 5,
+        "pages": 224,
+        "annotation": "Klukovské příhody Petra Bajzy a jeho kamarádů z malého města, vyprávěné jazykem, který se snaží znít dospěle. Laskavá kniha o dětství, psaná v těžké době."
+    },
+    {
+        "title": "Spalovač mrtvol",
+        "author": "Ladislav Fuks",
+        "year_published": 1967,
+        "genre": "Novela",
+        "rating": 4,
+        "pages": 160,
+        "annotation": "Zaměstnanec krematoria Karel Kopfrkingl je vzorný manžel a otec. Pod vlivem nacistické ideologie se však jeho úlisná laskavost mění v něco děsivého. Psychologická novela o tom, jak snadno se z obyčejného člověka stane zločinec."
+    },
+    {
+        "title": "Žert",
+        "author": "Milan Kundera",
+        "year_published": 1967,
+        "genre": "Román",
+        "rating": 4,
+        "pages": 352,
+        "annotation": "Ludvík Jahn pošle dívce pohlednici s ironickou poznámkou a ta mu zničí studium i kariéru. O mnoho let později chce vrátit úder, ale jeho pomsta dopadne jinak, než čekal."
+    },
+    {
+        "title": "Obsluhoval jsem anglického krále",
+        "author": "Bohumil Hrabal",
+        "year_published": 1971,
+        "genre": "Román",
+        "rating": 5,
+        "pages": 240,
+        "annotation": "Malý číšník Jan Dítě touží zbohatnout a stát se hoteliérem. Jeho cesta vede přes luxusní hotely, válku i komunistické tábory až k poznání, na čem v životě opravdu záleží."
+    },
+    {
+        "title": "Krysař",
+        "author": "Viktor Dyk",
+        "year_published": 1915,
+        "genre": "Novela",
+        "rating": 4,
+        "pages": 96,
+        "annotation": "Do bohatého města Hammeln přichází tajemný krysař a za slíbenou odměnu zbaví město krys. Když mu radní nezaplatí, rozezní svou píšťalu znovu. Zpracování staré pověsti o moci a ceně slibů."
+    },
+    {
+        "title": "Máj",
+        "author": "Karel Hynek Mácha",
+        "year_published": 1836,
+        "genre": "Poezie",
+        "rating": 5,
+        "pages": 64,
+        "annotation": "Lyrickoepická báseň o loupežníku Vilémovi, který čeká na popravu za vraždu otce svádce své milé. Vrchol českého romantismu, jehož úvodní verše zná snad každý."
+    },
+    {
+        "title": "Kytice",
+        "author": "Karel Jaromír Erben",
+        "year_published": 1853,
+        "genre": "Poezie",
+        "rating": 5,
+        "pages": 160,
+        "annotation": "Sbírka balad vycházejících z lidových pověstí. Vodník, Polednice nebo Svatební košile vyprávějí o vině, trestu a o tom, co se stane, když člověk poruší dané slovo."
+    },
+    {
+        "title": "Proces",
+        "author": "Franz Kafka",
+        "year_published": 1925,
+        "genre": "Román",
+        "rating": 4,
+        "pages": 256,
+        "annotation": "Josef K. je jednoho rána zatčen, aniž by se dozvěděl, z čeho je obviněn. Marně se snaží proniknout do spletitého soudního systému. Román o bezmoci jednotlivce vůči neviditelné moci."
+    },
+    {
+        "title": "1984",
+        "author": "George Orwell",
+        "year_published": 1949,
+        "genre": "Sci-fi",
+        "rating": 5,
+        "pages": 328,
+        "annotation": "Winston Smith pracuje na Ministerstvu pravdy, kde přepisuje dějiny podle potřeb strany. Tajně si začne psát deník a zamiluje se, což je ve světě Velkého bratra zločin."
+    },
+    {
+        "title": "Farma zvířat",
+        "author": "George Orwell",
+        "year_published": 1945,
+        "genre": "Satira",
+        "rating": 5,
+        "pages": 120,
+        "annotation": "Zvířata vyženou hospodáře a založí vlastní spravedlivou farmu. Prasata se však postupně chopí vedení a pravidla se začnou tiše měnit. Bajka o tom, jak revoluce požírá své ideály."
+    },
+    {
+        "title": "Malý princ",
+        "author": "Antoine de Saint-Exupéry",
+        "year_published": 1943,
+        "genre": "Pohádka",
+        "rating": 5,
+        "pages": 96,
+        "annotation": "Pilot ztroskotá na Sahaře a potká malého prince z cizí planety. Jeho vyprávění o růži, lišce a podivných dospělých připomíná, že to podstatné je očím neviditelné."
+    },
+    {
+        "title": "Stařec a moře",
+        "author": "Ernest Hemingway",
+        "year_published": 1952,
+        "genre": "Novela",
+        "rating": 4,
+        "pages": 112,
+        "annotation": "Starý kubánský rybář Santiago po dlouhé době bez úlovku vypluje daleko na moře a zabere mu obrovská ryba. Souboj, který trvá několik dní, je příběhem o vytrvalosti a důstojnosti."
+    },
+    {
+        "title": "Mistr a Markétka",
+        "author": "Michail Bulgakov",
+        "year_published": 1967,
+        "genre": "Román",
+        "rating": 5,
+        "pages": 432,
+        "annotation": "Do Moskvy přijíždí ďábel Woland se svou družinou a obrací naruby život úředníků i umělců. Vedle toho se odvíjí příběh Mistra, jeho románu o Pilátovi a lásky Markéty, která pro něj udělá cokoli."
+    },
+    {
+        "title": "Sto roků samoty",
+        "author": "Gabriel García Márquez",
+        "year_published": 1967,
+        "genre": "Román",
+        "rating": null,
+        "pages": 424,
+        "annotation": "Kronika sedmi generací rodu Buendíů v městečku Macondo, kde se zázraky dějí stejně samozřejmě jako všední události. Klíčové dílo magického realismu."
+    },
+    {
+        "title": "Jméno růže",
+        "author": "Umberto Eco",
+        "year_published": 1980,
+        "genre": "Detektivka",
+        "rating": 4,
+        "pages": 512,
+        "annotation": "Ve středověkém benediktinském klášteře umírají mniši a vyšetřování se ujme františkán Vilém z Baskervillu. Stopy vedou do tajemné knihovny, kterou nikdo nesmí navštívit."
+    },
+    {
+        "title": "Hobit aneb Cesta tam a zase zpátky",
+        "author": "J. R. R. Tolkien",
+        "year_published": 1937,
+        "genre": "Fantasy",
+        "rating": 5,
+        "pages": 304,
+        "annotation": "Pohodlný hobit Bilbo Pytlík se nečekaně přidá ke skupině trpaslíků, kteří chtějí získat zpět poklad střežený drakem. Cesta mu přinese dobrodružství, odvahu i prsten, o jehož moci zatím nic netuší."
+    },
+    {
+        "title": "Pýcha a předsudek",
+        "author": "Jane Austenová",
+        "year_published": 1813,
+        "genre": "Román",
+        "rating": 4,
+        "pages": 384,
+        "annotation": "Bystrá Elizabeth Bennetová si o hrdém panu Darcym udělá rychlý úsudek a on o ní také. Román o prvních dojmech, společenských konvencích a o tom, jak těžké je přiznat si omyl."
+    },
+    {
+        "title": "Zločin a trest",
+        "author": "Fjodor Michajlovič Dostojevskij",
+        "year_published": 1866,
+        "genre": "Román",
+        "rating": 5,
+        "pages": 560,
+        "annotation": "Chudý student Raskolnikov si namluví, že výjimeční lidé smějí překročit morální zákony, a zavraždí starou lichvářku. Pak ale přichází to nejtěžší: žít se svým činem a se svědomím."
+    }
+]

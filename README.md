@@ -80,4 +80,5 @@ src/Core/           router, připojení k DB, vykreslování šablon
 src/Controller/     zpracování požadavků jednotlivých stránek
 templates/          HTML šablony
 docker/             konfigurace Dockeru a SQL skripty databáze
+data/books.json     připravené knihy k importu v administraci
 ```
