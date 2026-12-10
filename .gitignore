@@ -8,6 +8,7 @@
 # Cache a logy
 *.log
 .phpunit.result.cache
+/.phpunit.cache/
 .sass-cache/
 
 # IDE a systém

@@ -70,6 +70,16 @@ npm run watch:css   # průběžná kompilace při vývoji
 npm run build:css   # finální minifikované CSS
 ```
 
+## Testy
+
+Unit testy (PHPUnit) ověřují validaci knih a import z JSON. Import se testuje proti SQLite
+databázi v paměti, takže testy nepotřebují běžící MariaDB a nic nezmění v datech aplikace.
+
+```bash
+docker compose exec app composer test
+docker compose exec app composer test -- --testdox   # čitelný výpis po česku
+```
+
 ## Struktura projektu
 
 ```
@@ -81,4 +91,5 @@ src/Controller/     zpracování požadavků jednotlivých stránek
 templates/          HTML šablony
 docker/             konfigurace Dockeru a SQL skripty databáze
 data/books.json     připravené knihy k importu v administraci
+tests/              unit testy (PHPUnit)
 ```
