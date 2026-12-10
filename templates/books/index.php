@@ -32,7 +32,9 @@
             <tbody>
                 <?php foreach ($books as $book): ?>
                     <tr>
-                        <td><?= e($book['title']) ?></td>
+                        <td>
+                            <a class="book-table__link" href="/kniha/<?= e($book['id']) ?>"><?= e($book['title']) ?></a>
+                        </td>
                         <td><?= e($book['author']) ?></td>
                         <td class="book-table__year"><?= e($book['year_published']) ?></td>
                     </tr>

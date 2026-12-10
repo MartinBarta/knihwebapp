@@ -31,4 +31,17 @@ final class BookRepository
 
         return $statement->fetchAll();
     }
+
+    /**
+     * Jedna kniha se všemi údaji, nebo null, pokud neexistuje.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function find(int $id): ?array
+    {
+        $statement = $this->db->pdo()->prepare('SELECT * FROM books WHERE id = :id');
+        $statement->execute(['id' => $id]);
+
+        return $statement->fetch() ?: null;
+    }
 }

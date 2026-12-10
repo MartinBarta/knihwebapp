@@ -3,6 +3,7 @@
 // Základ
 @use 'base/reset';
 @use 'base/typography';
+@use 'base/utilities';
 
 // Rozvržení stránky
 @use 'layout/page';
@@ -11,6 +12,9 @@
 
 // Komponenty
 @use 'components/page-header';
+@use 'components/back-link';
 @use 'components/table';
+@use 'components/rating';
+@use 'components/book-detail';
 @use 'components/empty-state';
 @use 'components/error-page';

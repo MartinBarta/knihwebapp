@@ -1,0 +1,23 @@
+@use '../abstracts' as *;
+
+// Odkaz „Zpět na seznam“ nad obsahem stránky
+.back-nav {
+  margin-bottom: $space-5;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding-block: $space-1;
+  font-weight: 500;
+  text-decoration: none;
+
+  span {
+    transition: transform $transition;
+  }
+
+  &:hover span {
+    transform: translateX(-3px);
+  }
+}

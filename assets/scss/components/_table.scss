@@ -49,9 +49,16 @@
     }
   }
 
-  // Název knihy je hlavní informace řádku
-  tbody td:first-child {
+  // Název knihy je hlavní informace řádku a vede na detail
+  &__link {
     font-weight: 600;
+    color: $color-text;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-primary;
+      text-decoration: underline;
+    }
   }
 
   // Roky zarovnané doprava a se stejně širokými číslicemi

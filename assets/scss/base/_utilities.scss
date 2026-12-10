@@ -1,0 +1,11 @@
+@use '../abstracts' as *;
+
+// Pomocné třídy použitelné kdekoli
+
+.text-muted {
+  color: $color-text-muted;
+}
+
+.visually-hidden {
+  @include visually-hidden;
+}

@@ -36,6 +36,17 @@ final class View
     }
 
     /**
+     * Malý opakovaně použitelný kousek šablony ze složky templates/partials/.
+     * V šabloně: <?= $this->partial('rating', ['rating' => 4]) ?>
+     *
+     * @param array<string, mixed> $data
+     */
+    public function partial(string $name, array $data = []): string
+    {
+        return $this->renderFile('partials/' . $name, $data);
+    }
+
+    /**
      * @param array<string, mixed> $data
      */
     private function renderFile(string $template, array $data): string
