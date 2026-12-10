@@ -25,16 +25,142 @@
     border-color: $color-focus;
     box-shadow: 0 0 0 3px rgba($color-focus, 0.25);
   }
+
+  &--textarea {
+    min-height: 8rem;
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  &--select {
+    cursor: pointer;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: $color-danger;
+    border-width: 2px;
+  }
 }
 
-// Pole formuláře s popiskem
+// Pole formuláře s popiskem, nápovědou a chybou
 .form-field {
-  margin-bottom: $space-4;
+  margin-bottom: $space-5;
 
   &__label {
     display: block;
     margin-bottom: $space-1;
     font-weight: 600;
+  }
+
+  &__optional {
+    font-weight: 400;
+    color: $color-text-muted;
+  }
+
+  &__hint {
+    margin-bottom: $space-2;
+    font-size: 0.875rem;
+    color: $color-text-muted;
+  }
+
+  &__error {
+    margin-bottom: $space-2;
+    font-weight: 600;
+    color: $color-danger;
+  }
+
+  // Chybné pole je označené i svislou čárou vlevo (nejen barvou)
+  &--error {
+    padding-left: $space-3;
+    border-left: 4px solid $color-danger;
+  }
+
+  // Krátké hodnoty (rok) nemají přes celou šířku
+  &--narrow .input {
+    max-width: 10rem;
+  }
+}
+
+// Více polí vedle sebe na širší obrazovce
+.form-grid {
+  display: grid;
+  column-gap: $space-5;
+
+  @include from('md') {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// Skupina polí s nadpisem
+.form-section {
+  min-width: 0;
+  margin: 0 0 $space-6;
+  padding: 0;
+  border: 0;
+
+  &__title {
+    width: 100%;
+    margin-bottom: $space-4;
+    padding-bottom: $space-2;
+    font-family: $font-heading;
+    font-size: 1.25rem;
+    font-weight: 700;
+    border-bottom: 1px solid $color-border;
+  }
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-3;
+  padding-top: $space-5;
+  border-top: 1px solid $color-border;
+}
+
+// Stránka s formulářem – omezená šířka kvůli čitelnosti
+.form-page {
+  max-width: 44rem;
+  padding: $space-5;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  box-shadow: $shadow;
+
+  @include from('md') {
+    padding: $space-6 $space-7;
+  }
+
+  &__intro {
+    margin: $space-2 0 $space-6;
+    color: $color-text-muted;
+  }
+}
+
+// Souhrn chyb nad formulářem s odkazy na chybná pole
+.error-summary {
+  margin-bottom: $space-6;
+  padding: $space-4 $space-5;
+  border: 3px solid $color-danger;
+  border-radius: $radius;
+
+  &:focus {
+    outline: 3px solid $color-focus;
+    outline-offset: 2px;
+  }
+
+  &__title {
+    margin-bottom: $space-3;
+    font-size: 1.25rem;
+  }
+
+  &__list {
+    margin: 0;
+    padding-left: $space-5;
+
+    a {
+      font-weight: 600;
+      color: $color-danger;
+    }
   }
 }
 

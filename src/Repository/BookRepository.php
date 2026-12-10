@@ -92,6 +92,58 @@ final class BookRepository
         return $statement->fetch() ?: null;
     }
 
+    /**
+     * Uloží novou knihu a vrátí její ID.
+     *
+     * @param array{title: string, author: string, year_published: int, annotation: ?string,
+     *              rating: ?int, genre: ?string, isbn: ?string, pages: ?int} $book
+     */
+    public function create(array $book): int
+    {
+        $statement = $this->db->pdo()->prepare(
+            'INSERT INTO books (title, author, year_published, annotation, rating, genre, isbn, pages)
+             VALUES (:title, :author, :year_published, :annotation, :rating, :genre, :isbn, :pages)'
+        );
+        $statement->execute([
+            'title' => $book['title'],
+            'author' => $book['author'],
+            'year_published' => $book['year_published'],
+            'annotation' => $book['annotation'],
+            'rating' => $book['rating'],
+            'genre' => $book['genre'],
+            'isbn' => $book['isbn'],
+            'pages' => $book['pages'],
+        ]);
+
+        return (int) $this->db->pdo()->lastInsertId();
+    }
+
+    /**
+     * Je už v evidenci kniha se stejným názvem od stejného autora?
+     * (Porovnání nerozlišuje velká a malá písmena.)
+     */
+    public function existsByTitleAndAuthor(string $title, string $author): bool
+    {
+        $statement = $this->db->pdo()->prepare(
+            'SELECT 1 FROM books WHERE title = :title AND author = :author LIMIT 1'
+        );
+        $statement->execute(['title' => $title, 'author' => $author]);
+
+        return $statement->fetchColumn() !== false;
+    }
+
+    /**
+     * Žánry, které už se v evidenci používají – nabízejí se ve formuláři.
+     *
+     * @return list<string>
+     */
+    public function genres(): array
+    {
+        return $this->db->pdo()
+            ->query('SELECT DISTINCT genre FROM books WHERE genre IS NOT NULL ORDER BY genre')
+            ->fetchAll(PDO::FETCH_COLUMN);
+    }
+
     public function delete(int $id): void
     {
         $statement = $this->db->pdo()->prepare('DELETE FROM books WHERE id = :id');

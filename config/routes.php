@@ -24,5 +24,7 @@ return static function (Router $router): void {
 
     // Administrace (jen pro přihlášené)
     $router->get('/admin', [AdminController::class, 'books']);
+    $router->get('/admin/knihy/nova', [AdminController::class, 'create']);
+    $router->post('/admin/knihy/nova', [AdminController::class, 'store']);
     $router->post('/admin/knihy/{id}/smazat', [AdminController::class, 'delete']);
 };
