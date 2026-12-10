@@ -221,9 +221,9 @@
     field.focus({ preventScroll: true });
   });
 
-  // Souhrn chyb ze serveru dostane po načtení fokus, aby ho uživatel
-  // (i se čtečkou obrazovky) nepřehlédl
-  document.querySelector('[data-error-summary]')?.focus();
+  // Souhrn chyb ze serveru (nebo výsledek akce, např. importu) dostane
+  // po načtení fokus, aby ho uživatel (i se čtečkou obrazovky) nepřehlédl
+  document.querySelector('[data-error-summary], [data-autofocus]')?.focus();
 
   document.querySelectorAll('form[data-validate]').forEach((form) => {
     // Hlášky zobrazujeme sami, ne bublinami prohlížeče

@@ -9,6 +9,7 @@ declare(strict_types=1);
 use App\Controller\AdminController;
 use App\Controller\AuthController;
 use App\Controller\BookController;
+use App\Controller\ImportController;
 use App\Core\Router;
 
 return static function (Router $router): void {
@@ -27,4 +28,8 @@ return static function (Router $router): void {
     $router->get('/admin/knihy/nova', [AdminController::class, 'create']);
     $router->post('/admin/knihy/nova', [AdminController::class, 'store']);
     $router->post('/admin/knihy/{id}/smazat', [AdminController::class, 'delete']);
+
+    // Import knih z JSON souboru
+    $router->get('/admin/import', [ImportController::class, 'show']);
+    $router->post('/admin/import/pripravene', [ImportController::class, 'importPrepared']);
 };

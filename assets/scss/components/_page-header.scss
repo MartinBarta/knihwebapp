@@ -9,6 +9,12 @@
   gap: $space-3 $space-5;
   margin-bottom: $space-5;
 
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-3;
+  }
+
   &__meta {
     margin-top: $space-1;
     color: $color-text-muted;

@@ -133,6 +133,29 @@ final class BookRepository
     }
 
     /**
+     * Spustí operace v jedné transakci: buď se provede vše, nebo nic.
+     *
+     * @template T
+     * @param callable(): T $callback
+     * @return T
+     */
+    public function transaction(callable $callback): mixed
+    {
+        $pdo = $this->db->pdo();
+        $pdo->beginTransaction();
+
+        try {
+            $result = $callback();
+            $pdo->commit();
+
+            return $result;
+        } catch (\Throwable $e) {
+            $pdo->rollBack();
+            throw $e;
+        }
+    }
+
+    /**
      * Žánry, které už se v evidenci používají – nabízejí se ve formuláři.
      *
      * @return list<string>

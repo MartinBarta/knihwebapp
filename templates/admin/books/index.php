@@ -26,9 +26,12 @@ $to = $query->offset() + count($books);
         </p>
     </div>
 
-    <a class="button button--primary" href="/admin/knihy/nova">
-        <span aria-hidden="true">+</span> Přidat knihu
-    </a>
+    <div class="page-header__actions">
+        <a class="button button--secondary" href="/admin/import">Importovat knihy</a>
+        <a class="button button--primary" href="/admin/knihy/nova">
+            <span aria-hidden="true">+</span> Přidat knihu
+        </a>
+    </div>
 </div>
 
 <?php if ($total > 0 || $query->isSearching()): ?>
@@ -43,7 +46,10 @@ $to = $query->offset() + count($books);
 <?php elseif ($total === 0): ?>
     <div class="empty-state">
         <p class="empty-state__title">V evidenci zatím nejsou žádné knihy.</p>
-        <p><a href="/admin/knihy/nova">Přidejte první knihu</a></p>
+        <p>
+            <a href="/admin/knihy/nova">Přidejte první knihu</a>
+            nebo <a href="/admin/import">nahrajte připravené knihy</a> jedním kliknutím.
+        </p>
     </div>
 <?php else: ?>
     <div class="table-wrapper">

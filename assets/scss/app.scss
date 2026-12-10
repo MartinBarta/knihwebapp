@@ -26,6 +26,7 @@
 @use 'components/empty-state';
 @use 'components/error-page';
 @use 'components/print-sheet';
+@use 'components/import';
 
 // Tisk – musí být poslední, aby přepsal styly pro obrazovku
 @use 'print';

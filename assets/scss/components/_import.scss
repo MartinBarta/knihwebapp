@@ -1,0 +1,179 @@
+@use 'sass:color';
+@use '../abstracts' as *;
+
+// Karta s jedním zdrojem importu (připravený soubor, vlastní soubor)
+.import-card {
+  max-width: 44rem;
+  margin-bottom: $space-5;
+  padding: $space-5;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  box-shadow: $shadow-sm;
+
+  &__title {
+    margin-bottom: $space-2;
+    font-size: 1.25rem;
+  }
+
+  &__status {
+    margin: $space-4 0;
+
+    &--done {
+      font-weight: 600;
+      color: $color-success;
+    }
+  }
+
+  &__warning {
+    margin-top: $space-4;
+    font-size: 0.875rem;
+    color: $color-danger;
+  }
+
+  code {
+    padding: 0.1em 0.35em;
+    font-size: 0.9em;
+    background-color: $color-bg;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+  }
+}
+
+// Souhrn po dokončení importu
+.import-result {
+  max-width: 44rem;
+  margin-bottom: $space-6;
+  padding: $space-5;
+  background-color: color.mix($color-success, #fff, 5%);
+  border: 1px solid color.mix($color-success, #fff, 35%);
+  border-left: 4px solid $color-success;
+  border-radius: $radius;
+
+  &:focus {
+    @include focus-ring;
+  }
+
+  // Import doběhl, ale některé knihy se nenahrály
+  &--with-errors {
+    background-color: $color-surface;
+    border-color: $color-border;
+    border-left-color: $color-danger;
+  }
+
+  &__title {
+    margin-bottom: $space-4;
+    font-size: 1.25rem;
+  }
+
+  &__actions {
+    margin-top: $space-5;
+  }
+}
+
+// Tři čísla: nahráno / přeskočeno / s chybou
+.import-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: $space-3;
+  margin: 0 0 $space-5;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    padding: $space-3 $space-4;
+    background-color: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius;
+
+    &--success .import-stats__number {
+      color: $color-success;
+    }
+
+    &--danger .import-stats__number {
+      color: $color-danger;
+    }
+  }
+
+  &__number {
+    display: block;
+    font-family: $font-heading;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  &__label {
+    color: $color-text-muted;
+
+    small {
+      display: block;
+      font-size: 0.8125rem;
+    }
+  }
+}
+
+// Seznam knih s chybou – vždy rozbalený, aby ho nešlo přehlédnout
+.import-errors {
+  margin-bottom: $space-5;
+  padding: $space-4;
+  background-color: $color-surface;
+  border: 2px solid $color-danger;
+  border-radius: $radius;
+
+  &__title {
+    margin-bottom: $space-3;
+    font-size: 1.0625rem;
+    color: $color-danger;
+  }
+
+  &__list {
+    margin: 0;
+    padding-left: $space-5;
+
+    > li + li {
+      margin-top: $space-3;
+    }
+
+    ul {
+      margin-top: $space-1;
+      padding-left: $space-5;
+      color: $color-danger;
+    }
+  }
+
+  &__hint {
+    margin-top: $space-4;
+    font-size: 0.875rem;
+    color: $color-text-muted;
+  }
+}
+
+// Rozbalovací seznam nahraných / přeskočených knih
+.import-details {
+  margin-top: $space-2;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+
+  summary {
+    min-height: 2.75rem;
+    padding: $space-2 $space-4;
+    font-weight: 600;
+    line-height: 1.75rem;
+    cursor: pointer;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__list {
+    margin: 0;
+    padding: 0 $space-4 $space-4 $space-6;
+  }
+
+  &__author {
+    color: $color-text-muted;
+  }
+}
