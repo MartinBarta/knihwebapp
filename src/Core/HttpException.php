@@ -16,6 +16,11 @@ final class HttpException extends RuntimeException
         return new self($message, 404);
     }
 
+    public static function forbidden(string $message): self
+    {
+        return new self($message, 403);
+    }
+
     public static function methodNotAllowed(): self
     {
         return new self('Tento požadavek není na této adrese povolen.', 405);

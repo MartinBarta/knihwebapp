@@ -1,5 +1,22 @@
 @use '../abstracts' as *;
 
+// Tlačítko, které vypadá jako odkaz (např. „Odhlásit se“ – musí to být formulář s POST)
+.link-button {
+  padding: $space-1 $space-2;
+  font-weight: 500;
+  color: $color-primary;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  background: none;
+  border: 0;
+  border-radius: $radius-sm;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-primary-hover;
+  }
+}
+
 // Tlačítka – použitelná pro <button> i odkazy <a>
 .button {
   display: inline-flex;
@@ -16,6 +33,10 @@
   border: 1px solid transparent;
   border-radius: $radius;
   transition: color $transition, background-color $transition, border-color $transition;
+
+  &--block {
+    width: 100%;
+  }
 
   &__icon {
     flex-shrink: 0;

@@ -5,6 +5,7 @@
  * @var string $content     obsah konkrétní stránky
  * @var string $currentPath aktuální URL (pro zvýraznění v navigaci)
  * @var string|null $title  titulek stránky
+ * @var array{id: int, username: string}|null $authUser přihlášený uživatel
  */
 $pageTitle = isset($title) ? $title . ' | Knihovna' : 'Knihovna';
 ?>
@@ -33,12 +34,25 @@ $pageTitle = isset($title) ? $title . ' | Knihovna' : 'Knihovna';
             </a>
             <nav class="site-nav" aria-label="Hlavní navigace">
                 <a href="/" <?= $currentPath === '/' ? 'aria-current="page"' : '' ?>>Knihy</a>
+                <a href="/admin" <?= $currentPath === '/admin' ? 'aria-current="page"'
+                    : (str_starts_with($currentPath, '/admin') ? 'aria-current="true"' : '') ?>>Administrace</a>
             </nav>
+
+            <?php if ($authUser !== null): ?>
+                <form class="site-header__user" method="post" action="/admin/odhlaseni">
+                    <?= $this->partial('csrf') ?>
+                    <span class="site-header__username">
+                        <span class="visually-hidden">Přihlášený uživatel: </span><?= e($authUser['username']) ?>
+                    </span>
+                    <button class="link-button" type="submit">Odhlásit se</button>
+                </form>
+            <?php endif; ?>
         </div>
     </header>
 
     <main id="obsah" class="site-main">
         <div class="container">
+            <?= $this->partial('flash') ?>
             <?= $content ?>
         </div>
     </main>

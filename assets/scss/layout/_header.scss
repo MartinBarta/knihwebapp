@@ -35,11 +35,32 @@
     height: 1.75rem;
     color: $color-primary;
   }
+
+  // Přihlášený uživatel a odhlášení
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    font-size: 0.875rem;
+
+    @include from('md') {
+      padding-left: $space-4;
+      border-left: 1px solid $color-border;
+    }
+  }
+
+  &__username {
+    color: $color-text-muted;
+  }
 }
 
 .site-nav {
   display: flex;
   gap: $space-1;
+
+  @include from('md') {
+    margin-left: auto;
+  }
 
   a {
     padding: $space-2 $space-3;
@@ -54,8 +75,8 @@
       background-color: $color-bg;
     }
 
-    // Aktuální stránka
-    &[aria-current='page'] {
+    // Aktuální stránka nebo sekce
+    &[aria-current] {
       color: $color-primary;
       background-color: $color-primary-soft;
     }

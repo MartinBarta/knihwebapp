@@ -26,3 +26,43 @@
     box-shadow: 0 0 0 3px rgba($color-focus, 0.25);
   }
 }
+
+// Pole formuláře s popiskem
+.form-field {
+  margin-bottom: $space-4;
+
+  &__label {
+    display: block;
+    margin-bottom: $space-1;
+    font-weight: 600;
+  }
+}
+
+// Heslo s tlačítkem „Zobrazit“ uvnitř pole
+.password-field {
+  position: relative;
+
+  &__input {
+    padding-right: 6rem;
+  }
+
+  &__toggle {
+    position: absolute;
+    top: 50%;
+    right: $space-1;
+    min-height: 2.25rem;
+    padding: 0 $space-3;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: $color-primary;
+    background: none;
+    border: 0;
+    border-radius: $radius-sm;
+    cursor: pointer;
+    transform: translateY(-50%);
+
+    &:hover {
+      background-color: $color-primary-soft;
+    }
+  }
+}

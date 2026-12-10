@@ -1,0 +1,36 @@
+@use 'sass:color';
+@use '../abstracts' as *;
+
+// Hlášky: úspěch, chyba, informace
+.alert {
+  margin-bottom: $space-5;
+  padding: $space-3 $space-4;
+  border: 1px solid;
+  border-left-width: 4px;
+  border-radius: $radius;
+
+  &--success {
+    color: $color-success;
+    background-color: color.mix($color-success, #fff, 8%);
+    border-color: color.mix($color-success, #fff, 35%);
+    border-left-color: $color-success;
+  }
+
+  &--error {
+    color: $color-danger;
+    background-color: color.mix($color-danger, #fff, 7%);
+    border-color: color.mix($color-danger, #fff, 35%);
+    border-left-color: $color-danger;
+  }
+
+  &--info {
+    color: $color-info;
+    background-color: color.mix($color-info, #fff, 8%);
+    border-color: color.mix($color-info, #fff, 35%);
+    border-left-color: $color-info;
+  }
+}
+
+.flash-messages .alert:last-child {
+  margin-bottom: $space-5;
+}

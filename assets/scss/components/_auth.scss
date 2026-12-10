@@ -1,0 +1,45 @@
+@use '../abstracts' as *;
+
+// Hláška nad přihlašovací kartou má stejnou šířku jako karta
+.flash-messages:has(+ .auth-card) {
+  max-width: 26rem;
+  margin-inline: auto;
+
+  @include from('sm') {
+    margin-top: $space-6;
+  }
+}
+
+.flash-messages + .auth-card {
+  margin-top: 0;
+}
+
+// Přihlašovací karta uprostřed stránky
+.auth-card {
+  max-width: 26rem;
+  margin: $space-4 auto 0;
+  padding: $space-6 $space-5;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  box-shadow: $shadow;
+
+  @include from('sm') {
+    margin-top: $space-6;
+    padding: $space-7 $space-6;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  &__intro {
+    margin: $space-2 0 $space-5;
+    color: $color-text-muted;
+  }
+
+  &__back {
+    margin-top: $space-5;
+    text-align: center;
+  }
+}
