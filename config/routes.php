@@ -32,4 +32,5 @@ return static function (Router $router): void {
     // Import knih z JSON souboru
     $router->get('/admin/import', [ImportController::class, 'show']);
     $router->post('/admin/import/pripravene', [ImportController::class, 'importPrepared']);
+    $router->post('/admin/import/soubor', [ImportController::class, 'importUpload']);
 };

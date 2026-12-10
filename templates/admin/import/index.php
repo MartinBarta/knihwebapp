@@ -5,6 +5,11 @@
  * @var array{total: int, new: int, existing: int, invalid: int}|null $preview přehled připraveného souboru
  * @var string|null $fileError proč připravený soubor nejde importovat
  * @var App\Service\ImportResult|null $result výsledek právě dokončeného importu
+ * @var string $resultSource ze kterého souboru import proběhl
+ * @var string|null $uploadError chyba u nahrávaného souboru
+ * @var string $sampleUrl odkaz na vzorový soubor
+ * @var int $maxUploadBytes
+ * @var array{required: string, extension: string, size: string} $uploadMessages
  */
 
 // „1 kniha je“, „2 knihy jsou“, „5 knih je“
@@ -31,6 +36,9 @@ $booksAre = static fn (int $count): string => plural($count, 'kniha', 'knihy', '
         <h2 class="import-result__title" id="import-result-title">
             <?= $result->errors === [] ? 'Import dokončen' : 'Import dokončen s chybami' ?>
         </h2>
+        <?php if ($resultSource !== ''): ?>
+            <p class="import-result__source">Soubor: <strong><?= e($resultSource) ?></strong></p>
+        <?php endif; ?>
 
         <ul class="import-stats">
             <li class="import-stats__item import-stats__item--success">
@@ -125,4 +133,88 @@ $booksAre = static fn (int $count): string => plural($count, 'kniha', 'knihy', '
             </p>
         <?php endif; ?>
     <?php endif; ?>
+</section>
+
+<section class="import-card" aria-labelledby="upload-title">
+    <h2 class="import-card__title" id="upload-title">Vlastní soubor</h2>
+    <p>
+        Nahrajte knihy z vlastního souboru JSON. Nejjednodušší je stáhnout vzorový soubor,
+        přepsat v něm údaje a nahrát ho zpět.
+    </p>
+
+    <p class="import-card__sample">
+        <a class="button button--secondary" href="<?= e($sampleUrl) ?>" download>
+            <svg class="button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/>
+            </svg>
+            Stáhnout vzorový soubor
+        </a>
+    </p>
+
+    <details class="import-details import-format">
+        <summary>Jak má soubor vypadat?</summary>
+        <div class="import-format__body">
+            <p>
+                Soubor obsahuje seznam knih v hranatých závorkách. Každá kniha je objekt ve složených
+                závorkách s těmito údaji (jiné údaje se ignorují):
+            </p>
+            <div class="table-wrapper">
+                <table class="import-format__table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Klíč</th>
+                            <th scope="col">Údaj</th>
+                            <th scope="col">Povinný</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><code>title</code></td><td>název knihy</td><td>ano</td></tr>
+                        <tr><td><code>author</code></td><td>autor (jméno a příjmení)</td><td>ano</td></tr>
+                        <tr><td><code>year_published</code></td><td>rok vydání, např. 1936</td><td>ano</td></tr>
+                        <tr><td><code>genre</code></td><td>žánr, např. Román</td><td>ne</td></tr>
+                        <tr><td><code>rating</code></td><td>hodnocení 1–5</td><td>ne</td></tr>
+                        <tr><td><code>pages</code></td><td>počet stran</td><td>ne</td></tr>
+                        <tr><td><code>isbn</code></td><td>ISBN-10 nebo ISBN-13, pomlčky nevadí</td><td>ne</td></tr>
+                        <tr><td><code>annotation</code></td><td>anotace, odstavce oddělte <code>\n\n</code></td><td>ne</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Nejmenší možný soubor s jednou knihou:</p>
+            <pre class="import-format__example"><code>[
+  {
+    "title": "Robinson Crusoe",
+    "author": "Daniel Defoe",
+    "year_published": 1719
+  }
+]</code></pre>
+        </div>
+    </details>
+
+    <form class="form import-upload" method="post" action="/admin/import/soubor"
+          enctype="multipart/form-data" data-validate>
+        <?= $this->partial('csrf') ?>
+
+        <?= $this->partial('form-field', [
+            'name' => 'file',
+            'label' => 'Soubor JSON',
+            'value' => '',
+            'type' => 'file',
+            'error' => $uploadError,
+            'hint' => sprintf('Nejvýše 2 MB a %s najednou.', plural(App\Service\BookImporter::MAX_BOOKS, 'kniha', 'knihy', 'knih')),
+            'attributes' => [
+                'accept' => '.json,application/json',
+                'required' => true,
+                // Po neúspěšném nahrání se fokus vrátí rovnou na pole s chybou
+                'autofocus' => $uploadError !== null,
+                'data-max-size' => $maxUploadBytes,
+                'data-extension' => '.json',
+                'data-error-required' => $uploadMessages['required'],
+                'data-error-size' => $uploadMessages['size'],
+                'data-error-extension' => $uploadMessages['extension'],
+            ],
+        ]) ?>
+
+        <button class="button button--primary" type="submit" data-busy-text="Importuji…">Nahrát a importovat</button>
+    </form>
 </section>

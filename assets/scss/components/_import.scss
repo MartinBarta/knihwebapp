@@ -66,8 +66,63 @@
     font-size: 1.25rem;
   }
 
+  &__source {
+    margin: (-$space-3) 0 $space-4;
+    color: $color-text-muted;
+  }
+
   &__actions {
     margin-top: $space-5;
+  }
+}
+
+// Nápověda k formátu vlastního souboru
+.import-format {
+  margin: $space-4 0 $space-5;
+
+  &__body {
+    padding: 0 $space-4 $space-4;
+    font-size: 0.9375rem;
+
+    > p {
+      margin-bottom: $space-3;
+    }
+  }
+
+  &__table {
+    width: 100%;
+    margin-bottom: $space-4;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: $space-1 $space-2;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid $color-border;
+    }
+
+    th {
+      font-size: 0.8125rem;
+      color: $color-text-muted;
+    }
+  }
+
+  &__example {
+    overflow-x: auto;
+    margin: 0;
+    padding: $space-3 $space-4;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    background-color: $color-bg;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+
+    code {
+      padding: 0;
+      background: none;
+      border: 0;
+    }
   }
 }
 

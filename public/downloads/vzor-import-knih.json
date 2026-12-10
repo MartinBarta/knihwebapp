@@ -1,0 +1,24 @@
+[
+    {
+        "title": "Lucerna",
+        "author": "Alois Jirásek",
+        "year_published": 1905,
+        "genre": "Drama",
+        "rating": 4,
+        "pages": 128,
+        "isbn": null,
+        "annotation": "Mlynář Libor odmítá pokácet starou lípu u mlýna, kterou chce vrchnost vykácet. Pohádková hra o odvaze obyčejného člověka postavit se mocným.\n\nKlasika českého divadla, která se dodnes hraje."
+    },
+    {
+        "title": "Dášeňka čili Život štěněte",
+        "author": "Karel Čapek",
+        "year_published": 1933,
+        "genre": "Pohádka",
+        "rating": 5
+    },
+    {
+        "title": "Robinson Crusoe",
+        "author": "Daniel Defoe",
+        "year_published": 1719
+    }
+]

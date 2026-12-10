@@ -107,6 +107,18 @@
       return field.required ? dataset.errorRequired : null;
     }
 
+    // Nahrávaný soubor: přípona a velikost (ušetří čekání na odeslání velkého souboru)
+    if (field.type === 'file') {
+      const file = field.files[0];
+      if (dataset.extension && !file.name.toLowerCase().endsWith(dataset.extension)) {
+        return dataset.errorExtension;
+      }
+      if (dataset.maxSize && file.size > Number(dataset.maxSize)) {
+        return dataset.errorSize;
+      }
+      return null;
+    }
+
     const maxLength = Number(dataset.maxLength || field.getAttribute('maxlength'));
     if (maxLength && length(value) > maxLength) {
       return dataset.errorMaxlength;
@@ -247,6 +259,13 @@
       touched.add(field);
       if (field.getAttribute('aria-invalid') === 'true') {
         check(field);
+      }
+    });
+
+    // Výběr souboru je hotová volba – zkontrolujeme ho hned, ne až po opuštění pole
+    form.addEventListener('change', (event) => {
+      if (event.target.type === 'file') {
+        check(event.target);
       }
     });
 
