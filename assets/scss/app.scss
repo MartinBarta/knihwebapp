@@ -22,3 +22,7 @@
 @use 'components/book-detail';
 @use 'components/empty-state';
 @use 'components/error-page';
+@use 'components/print-sheet';
+
+// Tisk – musí být poslední, aby přepsal styly pro obrazovku
+@use 'print';

@@ -37,7 +37,26 @@ final class BookRepository
      */
     public function findPage(BookListQuery $query): array
     {
+        return $this->findMatching($query, BookListQuery::PER_PAGE, $query->offset());
+    }
+
+    /**
+     * Všechny knihy odpovídající hledání, bez stránkování – pro tisk seznamu.
+     *
+     * @return list<array{id: int, title: string, author: string, year_published: int}>
+     */
+    public function findAllMatching(BookListQuery $query): array
+    {
+        return $this->findMatching($query);
+    }
+
+    /**
+     * @return list<array{id: int, title: string, author: string, year_published: int}>
+     */
+    private function findMatching(BookListQuery $query, ?int $limit = null, int $offset = 0): array
+    {
         [$where, $params] = $this->searchCondition($query);
+        $limitSql = $limit !== null ? 'LIMIT :limit OFFSET :offset' : '';
 
         // Výraz řazení a směr pocházejí z pevného seznamu v BookListQuery, ne přímo z URL
         $statement = $this->db->pdo()->prepare(
@@ -45,14 +64,16 @@ final class BookRepository
              FROM books
              {$where}
              ORDER BY {$query->sortExpression()} {$query->sqlDirection()}, title, author
-             LIMIT :limit OFFSET :offset"
+             {$limitSql}"
         );
 
         foreach ($params as $name => $value) {
             $statement->bindValue($name, $value);
         }
-        $statement->bindValue('limit', BookListQuery::PER_PAGE, PDO::PARAM_INT);
-        $statement->bindValue('offset', $query->offset(), PDO::PARAM_INT);
+        if ($limit !== null) {
+            $statement->bindValue('limit', $limit, PDO::PARAM_INT);
+            $statement->bindValue('offset', $offset, PDO::PARAM_INT);
+        }
         $statement->execute();
 
         return $statement->fetchAll();

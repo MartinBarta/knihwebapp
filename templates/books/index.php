@@ -27,6 +27,19 @@ $to = $query->offset() + count($books);
             </p>
         <?php endif; ?>
     </div>
+
+    <?php if ($total > 0): ?>
+        <?php // Tiskne se celý seznam (ne jen aktuální stránka), při hledání jen nalezené knihy ?>
+        <a class="button button--secondary" href="<?= e($query->url('/tisk')) ?>">
+            <svg class="button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9V2h12v7"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <path d="M6 14h12v8H6z"/>
+            </svg>
+            <?= $query->isSearching() ? 'Vytisknout výsledky' : 'Vytisknout seznam' ?>
+        </a>
+    <?php endif; ?>
 </div>
 
 <?php if ($total > 0 || $query->isSearching()): ?>

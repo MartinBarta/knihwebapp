@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Core\HttpException;
 use App\Repository\BookListQuery;
 use App\Repository\BookRepository;
+use DateTimeImmutable;
 
 /**
  * Veřejná část – knihy.
@@ -33,6 +34,23 @@ final class BookController extends Controller
             'query' => $query,
             'total' => $total,
             'pages' => $pages,
+        ]);
+    }
+
+    /**
+     * Tisková verze seznamu – všechny knihy (se stejným hledáním a řazením
+     * jako ve výpisu), bez stránkování, navigace a ovládacích prvků.
+     */
+    public function print(): string
+    {
+        $query = BookListQuery::fromArray($_GET);
+
+        return $this->render('books/print', [
+            'title' => 'Tisk seznamu knih',
+            'books' => $this->books()->findAllMatching($query),
+            'query' => $query,
+            'printedAt' => new DateTimeImmutable(),
+            'backUrl' => $query->url('/'),
         ]);
     }
 

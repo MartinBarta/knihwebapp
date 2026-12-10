@@ -17,6 +17,12 @@
   border-radius: $radius;
   transition: color $transition, background-color $transition, border-color $transition;
 
+  &__icon {
+    flex-shrink: 0;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
   &--primary {
     color: $color-surface;
     background-color: $color-primary;

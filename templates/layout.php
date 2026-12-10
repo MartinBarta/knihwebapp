@@ -16,6 +16,7 @@ $pageTitle = isset($title) ? $title . ' | Knihovna' : 'Knihovna';
     <title><?= e($pageTitle) ?></title>
     <link rel="icon" href="<?= e(asset('favicon.svg')) ?>" type="image/svg+xml">
     <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
+    <script src="<?= e(asset('js/app.js')) ?>" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
