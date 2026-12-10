@@ -58,7 +58,10 @@ abstract class Controller
     protected function requireLogin(): void
     {
         if (!$this->auth()->check()) {
-            $this->session->set(self::INTENDED_URL_KEY, $_SERVER['REQUEST_URI'] ?? '/admin');
+            // Zapamatovat lze jen zobrazení stránky, ne odeslání formuláře
+            if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET') {
+                $this->session->set(self::INTENDED_URL_KEY, $_SERVER['REQUEST_URI'] ?? '/admin');
+            }
             $this->session->flash('info', 'Pro vstup do administrace se prosím přihlaste.');
 
             throw new Redirect('/admin/prihlaseni');

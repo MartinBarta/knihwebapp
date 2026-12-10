@@ -33,7 +33,7 @@ final class BookRepository
     /**
      * Jedna stránka výpisu – vyhledané, seřazené a omezené na PER_PAGE knih.
      *
-     * @return list<array{id: int, title: string, author: string, year_published: int}>
+     * @return list<array{id: int, title: string, author: string, year_published: int, rating: ?int, created_at: string}>
      */
     public function findPage(BookListQuery $query): array
     {
@@ -43,7 +43,7 @@ final class BookRepository
     /**
      * Všechny knihy odpovídající hledání, bez stránkování – pro tisk seznamu.
      *
-     * @return list<array{id: int, title: string, author: string, year_published: int}>
+     * @return list<array{id: int, title: string, author: string, year_published: int, rating: ?int, created_at: string}>
      */
     public function findAllMatching(BookListQuery $query): array
     {
@@ -51,7 +51,7 @@ final class BookRepository
     }
 
     /**
-     * @return list<array{id: int, title: string, author: string, year_published: int}>
+     * @return list<array{id: int, title: string, author: string, year_published: int, rating: ?int, created_at: string}>
      */
     private function findMatching(BookListQuery $query, ?int $limit = null, int $offset = 0): array
     {
@@ -60,7 +60,7 @@ final class BookRepository
 
         // Výraz řazení a směr pocházejí z pevného seznamu v BookListQuery, ne přímo z URL
         $statement = $this->db->pdo()->prepare(
-            "SELECT id, title, author, year_published
+            "SELECT id, title, author, year_published, rating, created_at
              FROM books
              {$where}
              ORDER BY {$query->sortExpression()} {$query->sqlDirection()}, title, author
@@ -90,6 +90,12 @@ final class BookRepository
         $statement->execute(['id' => $id]);
 
         return $statement->fetch() ?: null;
+    }
+
+    public function delete(int $id): void
+    {
+        $statement = $this->db->pdo()->prepare('DELETE FROM books WHERE id = :id');
+        $statement->execute(['id' => $id]);
     }
 
     /**

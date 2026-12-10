@@ -23,6 +23,10 @@
     color: $color-text-muted;
   }
 
+  &--compact &__star {
+    font-size: 1rem;
+  }
+
   &--empty {
     font-size: 0.875rem;
     font-style: italic;

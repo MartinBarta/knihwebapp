@@ -23,5 +23,6 @@ return static function (Router $router): void {
     $router->post('/admin/odhlaseni', [AuthController::class, 'logout']);
 
     // Administrace (jen pro přihlášené)
-    $router->get('/admin', [AdminController::class, 'dashboard']);
+    $router->get('/admin', [AdminController::class, 'books']);
+    $router->post('/admin/knihy/{id}/smazat', [AdminController::class, 'delete']);
 };

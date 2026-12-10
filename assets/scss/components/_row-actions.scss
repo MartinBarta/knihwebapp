@@ -1,0 +1,47 @@
+@use 'sass:color';
+@use '../abstracts' as *;
+
+// Akce v řádku tabulky (Zobrazit, Smazat)
+// Na užší obrazovce pod sebou, na širší vedle sebe
+.row-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: $space-1;
+
+  @include from('lg') {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  form {
+    display: contents;
+  }
+
+  &__link,
+  &__delete {
+    padding: $space-1 $space-2;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    border-radius: $radius-sm;
+    cursor: pointer;
+    transition: background-color $transition;
+  }
+
+  &__link:hover {
+    background-color: $color-primary-soft;
+  }
+
+  &__delete {
+    color: $color-danger;
+
+    &:hover {
+      background-color: color.mix($color-danger, #fff, 10%);
+    }
+  }
+}

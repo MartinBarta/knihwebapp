@@ -5,6 +5,15 @@
 (() => {
   'use strict';
 
+  // Formulář s data-confirm (např. smazání knihy) se odešle až po potvrzení
+  document.querySelectorAll('form[data-confirm]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      if (!window.confirm(form.dataset.confirm)) {
+        event.preventDefault();
+      }
+    });
+  });
+
   // Tlačítko s atributem data-print otevře dialog tisku
   document.querySelectorAll('[data-print]').forEach((button) => {
     button.addEventListener('click', () => window.print());

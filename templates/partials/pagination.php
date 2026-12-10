@@ -5,7 +5,10 @@
  *
  * @var App\Repository\BookListQuery $query
  * @var int $pages
+ * @var string|null $path stránka výpisu (/ nebo /admin), výchozí /
  */
+
+$path ??= '/';
 
 if ($pages <= 1) {
     return;
@@ -23,7 +26,7 @@ for ($page = 1; $page <= $pages; $page++) {
 ?>
 <nav class="pagination" aria-label="Stránkování">
     <?php if ($current > 1): ?>
-        <a class="pagination__step" href="<?= e($query->withPage($current - 1)->url('/')) ?>" rel="prev">
+        <a class="pagination__step" href="<?= e($query->withPage($current - 1)->url($path)) ?>" rel="prev">
             <span aria-hidden="true">←</span> Předchozí
         </a>
     <?php else: ?>
@@ -40,7 +43,7 @@ for ($page = 1; $page <= $pages; $page++) {
                         <span class="visually-hidden">Stránka </span><?= e($page) ?>
                     </span>
                 <?php else: ?>
-                    <a class="pagination__page" href="<?= e($query->withPage($page)->url('/')) ?>">
+                    <a class="pagination__page" href="<?= e($query->withPage($page)->url($path)) ?>">
                         <span class="visually-hidden">Stránka </span><?= e($page) ?>
                     </a>
                 <?php endif; ?>
@@ -49,7 +52,7 @@ for ($page = 1; $page <= $pages; $page++) {
     </ul>
 
     <?php if ($current < $pages): ?>
-        <a class="pagination__step" href="<?= e($query->withPage($current + 1)->url('/')) ?>" rel="next">
+        <a class="pagination__step" href="<?= e($query->withPage($current + 1)->url($path)) ?>" rel="next">
             Další <span aria-hidden="true">→</span>
         </a>
     <?php else: ?>

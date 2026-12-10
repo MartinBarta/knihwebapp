@@ -87,6 +87,49 @@
     }
   }
 
+  &__title {
+    font-weight: 600;
+  }
+
+  &__nowrap {
+    white-space: nowrap;
+  }
+
+  &__actions {
+    width: 1%;
+    text-align: right !important;
+  }
+
+  // Administrace má víc sloupců – menší písmo, ať se vejdou
+  &--admin {
+    font-size: 0.9375rem;
+
+    td {
+      vertical-align: middle;
+    }
+
+    .book-table__title {
+      min-width: 11rem;
+    }
+  }
+
+  // Méně důležité sloupce se na užší obrazovce skryjí
+  &__optional-lg {
+    display: none;
+
+    @include from('lg') {
+      display: table-cell;
+    }
+  }
+
+  &__optional-md {
+    display: none;
+
+    @include from('md') {
+      display: table-cell;
+    }
+  }
+
   // Roky zarovnané doprava a se stejně širokými číslicemi
   &__year {
     width: 1%;
