@@ -6,7 +6,7 @@ namespace App\Service;
 
 /**
  * Kontrola údajů o knize. Používá ho formulář pro přidání knihy i import
- * z JSON souboru, takže pravidla platí všude stejně.
+ * ze souboru (CSV i JSON), takže pravidla platí všude stejně.
  *
  * Hlášky jsou psané tak, aby uživatel věděl, co přesně má opravit.
  */
@@ -52,7 +52,7 @@ final class BookValidator
     }
 
     /**
-     * @param array<string, mixed> $input např. $_POST nebo jedna kniha z JSON
+     * @param array<string, mixed> $input např. $_POST nebo jedna kniha ze souboru (CSV, JSON)
      */
     public function validate(array $input): ValidationResult
     {

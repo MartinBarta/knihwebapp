@@ -29,7 +29,7 @@ return static function (Router $router): void {
     $router->post('/admin/knihy/nova', [AdminController::class, 'store']);
     $router->post('/admin/knihy/{id}/smazat', [AdminController::class, 'delete']);
 
-    // Import knih z JSON souboru
+    // Import knih ze souboru (CSV z Excelu nebo JSON)
     $router->get('/admin/import', [ImportController::class, 'show']);
     $router->post('/admin/import/pripravene', [ImportController::class, 'importPrepared']);
     $router->post('/admin/import/soubor', [ImportController::class, 'importUpload']);

@@ -72,7 +72,9 @@ $orDash = static fn (string $value): string =>
             <caption class="visually-hidden">Knihy v souboru a co se s nimi při importu stane</caption>
             <thead>
                 <tr>
-                    <th scope="col" class="book-table__year">Řádek</th>
+                    <th scope="col" class="book-table__year">
+                        Č.<span class="visually-hidden"> knihy v souboru</span>
+                    </th>
                     <th scope="col">Název</th>
                     <th scope="col">Autor</th>
                     <th scope="col" class="book-table__year">Rok</th>

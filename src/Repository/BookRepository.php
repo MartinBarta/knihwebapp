@@ -6,6 +6,7 @@ namespace App\Repository;
 
 use App\Core\Database;
 use PDO;
+use Throwable;
 
 /**
  * Veškerá práce s tabulkou books na jednom místě.
@@ -149,7 +150,7 @@ final class BookRepository
             $pdo->commit();
 
             return $result;
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             $pdo->rollBack();
             throw $e;
         }

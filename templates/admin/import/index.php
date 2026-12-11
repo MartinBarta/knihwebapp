@@ -1,6 +1,6 @@
 <?php
 /**
- * Import knih z JSON souboru.
+ * Import knih – z připraveného souboru nebo z vlastního CSV (Excel) či JSON.
  *
  * @var array{total: int, new: int, existing: int, invalid: int}|null $preview přehled připraveného souboru
  * @var string|null $fileError proč připravený soubor nejde importovat
