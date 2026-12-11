@@ -1,60 +1,81 @@
 # Knihovna – evidence knih
 
-Webová aplikace pro evidenci knih s veřejnou částí (seznam, detail, tisk) a administrací
-(přihlášení, přidání knihy, import z CSV/Excelu nebo JSON). Napsaná v čistém PHP 8.3
-bez frameworku, běží v Dockeru na Apache s MariaDB.
+![PHP 8.3](https://img.shields.io/badge/PHP-8.3-777BB4?logo=php&logoColor=white)
+![MariaDB 11](https://img.shields.io/badge/MariaDB-11-003545?logo=mariadb&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-compose-2496ED?logo=docker&logoColor=white)
+![SCSS](https://img.shields.io/badge/SCSS-styly-CC6699?logo=sass&logoColor=white)
+![PHPUnit](https://img.shields.io/badge/testy-PHPUnit-3C9CD7)
+
+Webová aplikace pro evidenci knih. Veřejná část nabízí seznam knih, detail a tisk.
+Administrace umožňuje přihlášení, přidání knihy a import z Excelu (CSV) nebo JSON.
+Napsaná v čistém PHP 8.3 bez frameworku, běží v Dockeru na Apache s MariaDB.
 
 ![Seznam knih](docs/screenshots/seznam-knih.png)
 
-## Rychlé spuštění
+## Obsah
 
-Potřebujete jen [Docker](https://www.docker.com/) (Docker Desktop obsahuje i docker-compose).
+- [Instalace a spuštění](#instalace-a-spuštění)
+- [Ukázky](#ukázky)
+- [Co aplikace umí](#co-aplikace-umí)
+- [Import knih](#import-knih)
+- [Technické řešení](#technické-řešení)
+- [Pro vývojáře](#pro-vývojáře)
+
+---
+
+## Instalace a spuštění
+
+Stačí mít nainstalovaný [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+
+**1. Stáhněte projekt**
 
 ```bash
 git clone https://github.com/MartinBarta/knihwebapp.git
 cd knihwebapp
+```
+
+**2. Spusťte aplikaci**
+
+```bash
 docker compose up -d --build
 ```
 
-Za chvíli je aplikace na **http://localhost:8080**. První spuštění trvá déle – stahují se
-obrazy, instalují závislosti a databáze se naplní ukázkovými daty.
+První spuštění trvá pár minut: stahují se obrazy, instalují závislosti a databáze se naplní
+ukázkovými daty. Nic dalšího není potřeba nastavovat.
 
-| | |
-|---|---|
-| **Aplikace** | http://localhost:8080 |
-| **Administrace** | http://localhost:8080/admin – uživatel **`admin`**, heslo **`knihovna`** |
-| **Adminer** (prohlížení databáze) | http://localhost:8081 – server `db`, uživatel i heslo `knihovna` |
+**3. Otevřete v prohlížeči**
 
-Nic dalšího není potřeba nastavovat. Porty nebo přístupy k databázi lze změnit zkopírováním
-`.env.example` do `.env`.
+| Co | Adresa | Přihlášení |
+|---|---|---|
+| **Aplikace** | http://localhost:8080 | – |
+| **Administrace** | http://localhost:8080/admin | uživatel `admin`, heslo `knihovna` |
+| **Adminer** (prohlížení databáze) | http://localhost:8081 | server `db`, uživatel i heslo `knihovna` |
+
+**Zastavení**
 
 ```bash
-docker compose down        # zastavení
-docker compose down -v     # zastavení a smazání databáze (při dalším startu se znovu naplní)
+docker compose down        # zastaví aplikaci, data zůstanou
+docker compose down -v     # zastaví aplikaci a smaže databázi (při dalším startu se znovu naplní)
 ```
 
-## Co aplikace umí
+> [!TIP]
+> Porty nebo přístupy k databázi změníte zkopírováním `.env.example` do `.env`.
 
-### Veřejná část
+<details>
+<summary><strong>Spuštění bez Dockeru</strong></summary>
 
-- **Seznam knih** – název, autor a rok vydání; stránkování po 10 knihách.
-- **Vyhledávání** podle názvu nebo autora – nezáleží na velikosti písmen ani diakritice
-  („capek“ najde Čapka).
-- **Řazení** kliknutím na záhlaví sloupce (autoři podle příjmení). Hledání, řazení i stránka
-  jsou v adrese – odkaz jde poslat dál a tlačítko Zpět funguje.
-- **Detail knihy** – anotace, hodnocení hvězdičkami, žánr, počet stran, ISBN.
-- **Tisk seznamu** – samostatná tisková verze (respektuje aktuální hledání a řazení).
+<br>
 
-### Administrace
+Aplikace běží na libovolném Apache s PHP 8.3 a rozšířením `pdo_mysql`.
 
-- **Přihlášení** – hesla v bcryptu, ochrana proti hádání hesla (po 5 pokusech minuta pauza).
-- **Přehled knih** s hledáním, řazením a mazáním (s potvrzením).
-- **Přidání knihy** – kontrola údajů v prohlížeči i na serveru se stejnými hláškami, souhrn
-  chyb s odkazy na pole, kontrola ISBN včetně kontrolní číslice, upozornění na duplicitu.
-- **Import z připraveného souboru** [`data/books.json`](data/books.json) (27 knih) jedním kliknutím.
-- **Import vlastního seznamu knih** – tabulka z Excelu uložená jako **CSV**, nebo JSON.
-  Před uložením se zobrazí **náhled**: u každé knihy je vidět, zda se nahraje, přeskočí, nebo
-  má chybu. Vzorové soubory jsou ke stažení.
+1. Spusťte `composer install` (vygeneruje autoloader).
+2. DocumentRoot nastavte na složku `public/` a povolte `mod_rewrite`.
+3. Ve své databázi MariaDB spusťte SQL skripty ze složky `docker/db/`.
+4. Přístup k databázi předejte proměnnými prostředí `DB_HOST`, `DB_NAME`, `DB_USER` a `DB_PASSWORD`.
+
+</details>
+
+---
 
 ## Ukázky
 
@@ -62,53 +83,111 @@ docker compose down -v     # zastavení a smazání databáze (při dalším sta
 |---|---|
 | ![Detail knihy](docs/screenshots/detail-knihy.png) | ![Formulář s chybami](docs/screenshots/formular-chyby.png) |
 
-| Správa knih | Import |
+| Správa knih | Náhled importu |
 |---|---|
-| ![Správa knih](docs/screenshots/administrace.png) | ![Import knih](docs/screenshots/import.png) |
+| ![Správa knih](docs/screenshots/administrace.png) | ![Náhled importu](docs/screenshots/nahled-importu.png) |
 
-<img src="docs/screenshots/mobil.png" alt="Seznam knih na mobilu" width="300">
+<details>
+<summary><strong>Celá stránka importu</strong></summary>
+
+<br>
+
+![Import knih](docs/screenshots/import.png)
+
+</details>
+
+<p align="center">
+  <img src="docs/screenshots/mobil.png" alt="Seznam knih na mobilu" width="300">
+  <br>
+  <em>Seznam knih na mobilu</em>
+</p>
+
+---
+
+## Co aplikace umí
+
+### Veřejná část
+
+| Funkce | Popis |
+|---|---|
+| **Seznam knih** | Název, autor a rok vydání, stránkování po 10 knihách. |
+| **Vyhledávání** | Podle názvu nebo autora, bez ohledu na velikost písmen a diakritiku („capek“ najde Čapka). |
+| **Řazení** | Kliknutím na záhlaví sloupce, autoři podle příjmení. Hledání, řazení i stránka jsou v adrese, takže odkaz jde poslat dál a tlačítko Zpět funguje. |
+| **Detail knihy** | Anotace, hodnocení hvězdičkami, žánr, počet stran a ISBN. |
+| **Tisk seznamu** | Samostatná tisková verze, která respektuje aktuální hledání a řazení. |
+
+### Administrace
+
+| Funkce | Popis |
+|---|---|
+| **Přihlášení** | Hesla uložená v bcryptu, po 5 špatných pokusech minuta pauza. |
+| **Správa knih** | Přehled s hledáním, řazením a mazáním (s potvrzením). |
+| **Přidání knihy** | Kontrola v prohlížeči i na serveru se stejnými hláškami, souhrn chyb s odkazy na pole, kontrola ISBN včetně kontrolní číslice, upozornění na duplicitu. |
+| **Import připravených knih** | Soubor [`data/books.json`](data/books.json) s 27 knihami jedním kliknutím. |
+| **Import vlastního seznamu** | Tabulka z Excelu (CSV) nebo JSON, s náhledem před uložením. Vzorové soubory jsou ke stažení. |
+
+---
 
 ## Import knih
 
-Import je v administraci pod tlačítkem **Importovat knihy** (`/admin/import`).
+Import najdete v administraci pod tlačítkem **Importovat knihy** (`/admin/import`).
 
-- Před importem připraveného souboru stránka ukáže, kolik knih z něj v evidenci chybí.
-- **Vlastní soubor** (CSV nebo JSON) se nejdřív zobrazí v **náhledu** – do evidence se uloží
-  až po potvrzení.
-- **Knihy, které už v evidenci jsou** (stejný název a autor), **se přeskočí** – import jde spustit
-  opakovaně. Když knihy smažete, import je vrátí.
-- Každá kniha prochází stejnou kontrolou jako formulář. Chybná kniha import nezastaví;
-  v souhrnu je uvedená i s pořadím v souboru a konkrétní chybou.
-- Vše běží v jedné transakci – při chybě databáze se nenahraje nic.
+- **Náhled před uložením:** vlastní soubor se nejdřív zobrazí v náhledu. U každé knihy je vidět,
+  jestli se nahraje, přeskočí, nebo má chybu. Do evidence se uloží až po potvrzení.
+- **Bez duplicit:** knihy, které už v evidenci jsou (stejný název a autor), se přeskočí. Import
+  proto jde spustit opakovaně a smazané knihy vrátí.
+- **Stejná kontrola jako formulář:** chybná kniha import nezastaví. V souhrnu je uvedená i s pořadím
+  v souboru a konkrétní chybou.
+- **Všechno, nebo nic:** import běží v jedné transakci, takže při chybě databáze se nenahraje nic.
 
-**Jak to vyzkoušet:**
+### Jak to vyzkoušet
 
-1. V databázi je po spuštění 5 knih. Klikněte na **Importovat připravené knihy** – přibude 22
-   knih a 5 se přeskočí.
-2. Spusťte import znovu – nic nepřibude, všech 27 se přeskočí.
-3. Smažte několik knih a importujte znovu – vrátí se jen ty smazané.
-4. Stáhněte **vzorovou tabulku (CSV)**, otevřete ji v Excelu, upravte (třeba smažte autora
-   u jedné knihy), uložte jako CSV a nahrajte – v náhledu uvidíte chybu u konkrétního řádku.
+1. Po spuštění je v databázi 5 knih. Klikněte na **Importovat připravené knihy**: přibude 22 knih
+   a 5 se přeskočí.
+2. Spusťte import znovu: nic nepřibude, všech 27 knih se přeskočí.
+3. Smažte několik knih a importujte znovu: vrátí se jen ty smazané.
+4. Stáhněte **vzorovou tabulku (CSV)** a otevřete ji v Excelu. Upravte ji (třeba smažte autora
+   u jedné knihy), uložte jako CSV a nahrajte. V náhledu uvidíte chybu u konkrétní knihy.
 
-### CSV (tabulka z Excelu)
+### Formát souboru
 
-První řádek obsahuje názvy sloupců, každý další řádek jednu knihu. Povinné sloupce jsou
-**Název**, **Autor** a **Rok vydání**; nepovinné Žánr, Hodnocení, Počet stran, ISBN a Anotace.
+| Sloupec v CSV | Klíč v JSON | Povinný | Příklad |
+|---|---|:---:|---|
+| Název | `title` | ✔ | Válka s mloky |
+| Autor | `author` | ✔ | Karel Čapek |
+| Rok vydání | `year_published` | ✔ | 1936 |
+| Žánr | `genre` | | Sci-fi |
+| Hodnocení | `rating` | | 1–5 |
+| Počet stran | `pages` | | 288 |
+| ISBN | `isbn` | | 978-80-… (ISBN-10 nebo ISBN-13) |
+| Anotace | `annotation` | | popis knihy |
 
-```
+<details>
+<summary><strong>CSV (tabulka z Excelu)</strong></summary>
+
+<br>
+
+První řádek obsahuje názvy sloupců, každý další řádek jednu knihu:
+
+```csv
 Název;Autor;Rok vydání;Žánr;Hodnocení
 Válka s mloky;Karel Čapek;1936;Sci-fi;5
 ```
 
-- Na pořadí sloupců, velikosti písmen ani diakritice v záhlaví nezáleží
-  („Rok vydání“, „rok_vydani“ i „ROK“), neznámé sloupce se ignorují.
-- Oddělovač (středník z českého Excelu, čárka, tabulátor) a kódování (UTF-8 i Windows-1250
+- Na pořadí sloupců, velikosti písmen ani diakritice v záhlaví nezáleží („Rok vydání“,
+  „rok_vydani“ i „ROK“). Neznámé sloupce se ignorují.
+- Oddělovač (středník z českého Excelu, čárku i tabulátor) a kódování (UTF-8 i Windows-1250
   ze staršího Excelu) aplikace pozná sama.
 - Soubor bez záhlaví se čte v pořadí Název, Autor, Rok vydání, …
 
-### JSON
+</details>
 
-Pole objektů, povinné jsou `title`, `author` a `year_published`:
+<details>
+<summary><strong>JSON</strong></summary>
+
+<br>
+
+Pole objektů s klíči z tabulky výše:
 
 ```json
 [
@@ -125,59 +204,55 @@ Pole objektů, povinné jsou `title`, `author` a `year_published`:
 ]
 ```
 
+</details>
+
+---
+
 ## Technické řešení
 
-- **PHP 8.3 bez frameworku** – vlastní router, front controller (`public/index.php`), šablony
-  s layoutem, controllery, repozitáře (veškeré SQL) a služby (validace, import).
-  Autoloading přes Composer (PSR-4).
-- **MariaDB** s `utf8mb4_czech_ci` – správné české řazení. Unikátní klíč (název + autor) brání
-  duplicitám i při souběžném ukládání.
-- **Frontend** – sémantické HTML, SCSS (proměnné, komponenty, tiskové styly), vanilla JavaScript.
-  Aplikace funguje i bez JavaScriptu; skripty jen přidávají pohodlí (kontrola formuláře,
-  počítadlo znaků, potvrzení smazání…).
+| Oblast | Řešení |
+|---|---|
+| **Backend** | PHP 8.3 bez frameworku: vlastní router, front controller (`public/index.php`), šablony s layoutem, controllery, repozitáře (veškeré SQL) a služby (validace, import). Autoloading přes Composer (PSR-4). |
+| **Databáze** | MariaDB s kolací `utf8mb4_czech_ci` pro správné české řazení. Unikátní klíč (název + autor) brání duplicitám i při souběžném ukládání. |
+| **Frontend** | Sémantické HTML, SCSS (proměnné, komponenty, tiskové styly) a čistý JavaScript. Aplikace funguje i bez JavaScriptu, skripty jen přidávají pohodlí (kontrola formuláře, počítadlo znaků, potvrzení smazání…). |
 
-**Bezpečnost**
+### Bezpečnost
 
-- PDO s prepared statements, výstupy escapované (`e()`), řazení jen z povoleného seznamu sloupců.
-- CSRF token u všech formulářů, session cookie `HttpOnly` + `SameSite=Lax`, nové ID session
+- PDO s prepared statements, escapované výstupy (`e()`), řazení jen podle povolených sloupců.
+- CSRF token u všech formulářů, session cookie `HttpOnly` a `SameSite=Lax`, nové ID session
   při přihlášení.
-- Hlavičky `Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options`;
-  stránky administrace se neukládají do cache.
-- Po odeslání formuláře přesměrování (Post/Redirect/Get) – obnovení stránky nic neodešle znovu.
+- Hlavičky `Content-Security-Policy`, `X-Frame-Options` a `X-Content-Type-Options`. Stránky
+  administrace se neukládají do cache.
+- Po odeslání formuláře následuje přesměrování (Post/Redirect/Get), takže obnovení stránky
+  nic neodešle znovu.
 
-**Přístupnost a UX**
+### Přístupnost a UX
 
 - Kontrast textu i ovládacích prvků podle WCAG AA, viditelný fokus (i v režimu vysokého
-  kontrastu), odkaz „Přeskočit na obsah“.
-- Chyby formuláře jsou propojené s poli (`aria-describedby`, `aria-invalid`) a nejsou
-  rozlišené jen barvou; čtečka obrazovky ohlásí i zprávy po přesměrování.
-- Responzivní od 320 px – tabulky se na telefonu vejdou bez posouvání do strany,
-  dotykové plochy mají dostatečnou velikost.
+  kontrastu) a odkaz „Přeskočit na obsah“.
+- Chyby formuláře jsou propojené s poli (`aria-describedby`, `aria-invalid`) a nejsou rozlišené
+  jen barvou. Čtečka obrazovky ohlásí i zprávy po přesměrování.
+- Responzivní od 320 px: tabulky se na telefonu vejdou bez posouvání do strany a dotykové plochy
+  mají dostatečnou velikost.
 
-## Databáze
+---
 
-Tabulky a ukázková data vytvoří SQL skripty ve složce [`docker/db/`](docker/db) při prvním
-startu (prázdná databáze):
+## Pro vývojáře
 
-- `01-schema.sql` – tabulky `books` a `users`,
-- `02-seed.sql` – administrátor a 5 ukázkových knih.
-
-Obnovení do výchozího stavu: `docker compose down -v && docker compose up -d`.
-
-## Testy
+### Testy
 
 Unit testy (PHPUnit) ověřují validaci knih, čtení CSV a import. Import se testuje proti SQLite
-databázi v paměti, takže testy nepotřebují běžící MariaDB a nic nezmění v datech aplikace.
+databázi v paměti, takže testy nepotřebují běžící MariaDB a nezmění data aplikace.
 
 ```bash
 docker compose exec app composer test
-docker compose exec app composer test -- --testdox   # čitelný výpis po česku
+docker compose exec app composer test -- --testdox   # čitelný výpis testů
 ```
 
-## Úprava stylů (SCSS)
+### Úprava stylů (SCSS)
 
-Zdrojové styly jsou v `assets/scss/`, zkompilované CSS je přímo v repozitáři (`public/css/app.css`),
-takže pro spuštění aplikace Node.js potřeba není. Jen při úpravě stylů:
+Zdrojové styly jsou v `assets/scss/`. Zkompilované CSS (`public/css/app.css`) je přímo
+v repozitáři, takže ke spuštění aplikace Node.js potřeba není. Jen při úpravě stylů:
 
 ```bash
 npm install
@@ -185,28 +260,38 @@ npm run watch:css   # průběžná kompilace při vývoji
 npm run build:css   # finální minifikované CSS
 ```
 
-## Spuštění bez Dockeru
+### Databáze
 
-Aplikace běží na libovolném Apache s PHP 8.3 a rozšířením `pdo_mysql`.
+Tabulky a ukázková data vytvoří při prvním startu (prázdná databáze) SQL skripty ve složce
+[`docker/db/`](docker/db):
 
-1. `composer install` (vygeneruje autoloader; v Dockeru proběhne automaticky).
-2. DocumentRoot nastavte na složku `public/` a povolte `mod_rewrite`.
-3. Spusťte SQL skripty z `docker/db/` ve své databázi MariaDB.
-4. Přístup k databázi předejte proměnnými prostředí `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
+| Soubor | Obsah |
+|---|---|
+| `01-schema.sql` | tabulky `books` a `users` |
+| `02-seed.sql` | administrátor a 5 ukázkových knih |
 
-## Struktura projektu
+Obnovení do výchozího stavu:
+
+```bash
+docker compose down -v
+docker compose up -d
+```
+
+### Struktura projektu
 
 ```
-config/routes.php       přehled všech adres aplikace
-public/                 jediná složka dostupná z webu (index.php, CSS, JS, vzorový soubor)
-src/Core/               router, připojení k DB, šablony, session, CSRF
-src/Controller/         zpracování požadavků jednotlivých stránek
-src/Repository/         SQL dotazy (knihy, uživatelé, parametry seznamu)
-src/Service/            přihlášení, validace knihy, čtení CSV, import
-templates/              HTML šablony (layout, stránky, opakovaně použitelné části)
-assets/scss/            zdrojové styly (proměnné, základ, layout, komponenty, tisk)
-data/books.json         připravené knihy k importu
-docker/                 Dockerfile, konfigurace Apache a PHP, SQL skripty databáze
-tests/                  unit testy (PHPUnit)
-docs/screenshots/       snímky obrazovky do README
+knihwebapp/
+├── assets/scss/        zdrojové styly (proměnné, základ, layout, komponenty, tisk)
+├── config/routes.php   přehled všech adres aplikace
+├── data/books.json     připravené knihy k importu
+├── docker/             Dockerfile, konfigurace Apache a PHP, SQL skripty databáze
+├── docs/screenshots/   snímky obrazovky do README
+├── public/             jediná složka dostupná z webu (index.php, CSS, JS, vzorové soubory)
+├── src/
+│   ├── Core/           router, připojení k DB, šablony, session, CSRF
+│   ├── Controller/     zpracování požadavků jednotlivých stránek
+│   ├── Repository/     SQL dotazy (knihy, uživatelé, parametry seznamu)
+│   └── Service/        přihlášení, validace knihy, čtení CSV, import
+├── templates/          HTML šablony (layout, stránky, opakovaně použitelné části)
+└── tests/              unit testy (PHPUnit)
 ```
