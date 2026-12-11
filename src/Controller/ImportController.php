@@ -6,33 +6,44 @@ namespace App\Controller;
 
 use App\Repository\BookRepository;
 use App\Service\BookImporter;
+use App\Service\CsvBookReader;
 use App\Service\ImportException;
 use App\Service\ImportResult;
 
 /**
- * Import knih z JSON souboru v administraci – z připraveného souboru
- * data/books.json, nebo ze souboru, který správce nahraje.
+ * Import knih v administraci – z připraveného souboru data/books.json,
+ * nebo ze souboru, který správce nahraje (CSV z Excelu nebo JSON).
+ *
+ * Nahraný soubor se nejdřív zobrazí v náhledu: uživatel vidí, které knihy
+ * jsou nové, které už v evidenci jsou a které mají chybu, a import potvrdí.
  */
 final class ImportController extends Controller
 {
     /** Připravený soubor s ukázkovými knihami */
     public const PREPARED_FILE = __DIR__ . '/../../data/books.json';
 
-    /** Vzorový soubor ke stažení (v public/, aby šel stáhnout přímo) */
-    public const SAMPLE_URL = '/downloads/vzor-import-knih.json';
+    /** Vzorové soubory ke stažení (v public/, aby šly stáhnout přímo) */
+    public const SAMPLE_CSV_URL = '/downloads/vzor-import-knih.csv';
+    public const SAMPLE_JSON_URL = '/downloads/vzor-import-knih.json';
+
+    /** Povolené přípony nahraných souborů */
+    public const UPLOAD_EXTENSIONS = ['csv', 'json'];
 
     /** Největší povolený nahraný soubor (odpovídá upload_max_filesize v php.ini) */
     public const MAX_UPLOAD_BYTES = 2 * 1024 * 1024;
 
     /** Hlášky pro nahrání souboru – stejné používá i kontrola v prohlížeči */
     public const UPLOAD_MESSAGES = [
-        'required' => 'Vyberte soubor JSON s knihami.',
-        'extension' => 'Vyberte soubor ve formátu JSON (s příponou .json).',
+        'required' => 'Vyberte soubor s knihami (CSV z Excelu nebo JSON).',
+        'extension' => 'Vyberte soubor CSV (uložený z Excelu) nebo JSON.',
         'size' => 'Soubor je příliš velký. Nahrát lze soubor do 2 MB.',
     ];
 
     /** Pod tímto klíčem čeká výsledek importu v session na zobrazení */
     private const RESULT_KEY = 'import_result';
+
+    /** Nahraný soubor čekající na potvrzení v náhledu */
+    private const PENDING_KEY = 'import_pending';
 
     /**
      * Stránka importu: přehled připraveného souboru, nahrání vlastního
@@ -65,7 +76,8 @@ final class ImportController extends Controller
     }
 
     /**
-     * Nahraje knihy ze souboru, který vybral uživatel.
+     * Přečte soubor, který vybral uživatel, a zobrazí náhled importu.
+     * Do evidence se zatím nic neuloží.
      */
     public function importUpload(): string
     {
@@ -82,13 +94,82 @@ final class ImportController extends Controller
         $file = $_FILES['file'] ?? null;
 
         try {
-            $json = $this->readUploadedFile(is_array($file) ? $file : null);
-            $result = $this->importer()->importJson($json);
+            $content = $this->readUploadedFile(is_array($file) ? $file : null);
+            $items = $this->extension((string) $file['name']) === 'csv'
+                ? (new CsvBookReader())->parse($content)
+                : $this->importer()->parse($content);
         } catch (ImportException $e) {
             return $this->renderPage($e->getMessage());
         }
 
-        return $this->showResult($result, $this->displayName((string) $file['name']));
+        $this->session->set(self::PENDING_KEY, [
+            'items' => $items,
+            'source' => $this->displayName((string) $file['name']),
+        ]);
+
+        return $this->redirect('/admin/import/nahled');
+    }
+
+    /**
+     * Náhled nahraného souboru: co se s jednotlivými knihami při importu stane.
+     */
+    public function showPreview(): string
+    {
+        $this->requireLogin();
+
+        $pending = $this->pendingUpload();
+        if ($pending === null) {
+            return $this->redirect('/admin/import');
+        }
+
+        $rows = $this->importer()->analyze($pending['items']);
+        $counts = array_count_values(array_column($rows, 'status'));
+
+        return $this->render('admin/import/preview', [
+            'title' => 'Náhled importu',
+            'source' => $pending['source'],
+            'rows' => $rows,
+            'counts' => [
+                'new' => $counts['new'] ?? 0,
+                'existing' => $counts['existing'] ?? 0,
+                'invalid' => $counts['invalid'] ?? 0,
+            ],
+        ]);
+    }
+
+    /**
+     * Potvrzení náhledu – teprve teď se knihy uloží do evidence.
+     */
+    public function confirmUpload(): string
+    {
+        $this->requireLogin();
+        $this->verifyCsrf();
+
+        $pending = $this->pendingUpload();
+        if ($pending === null) {
+            $this->session->flash('info', 'Náhled už není k dispozici. Nahrajte prosím soubor znovu.');
+
+            return $this->redirect('/admin/import');
+        }
+
+        $result = $this->importer()->import($pending['items']);
+        $this->session->remove(self::PENDING_KEY);
+
+        return $this->showResult($result, $pending['source']);
+    }
+
+    /**
+     * Zrušení náhledu – nahraný soubor se zahodí, nic se neuloží.
+     */
+    public function cancelUpload(): string
+    {
+        $this->requireLogin();
+        $this->verifyCsrf();
+
+        $this->session->remove(self::PENDING_KEY);
+        $this->session->flash('info', 'Import byl zrušen, do evidence se nic neuložilo.');
+
+        return $this->redirect('/admin/import');
     }
 
     /**
@@ -120,7 +201,8 @@ final class ImportController extends Controller
             'uploadError' => $uploadError,
             'result' => is_array($stored) ? ImportResult::fromArray($stored['result'] ?? []) : null,
             'resultSource' => is_array($stored) ? (string) ($stored['source'] ?? '') : '',
-            'sampleUrl' => self::SAMPLE_URL,
+            'sampleCsvUrl' => self::SAMPLE_CSV_URL,
+            'sampleJsonUrl' => self::SAMPLE_JSON_URL,
             'maxUploadBytes' => self::MAX_UPLOAD_BYTES,
             'uploadMessages' => self::UPLOAD_MESSAGES,
         ]);
@@ -171,7 +253,7 @@ final class ImportController extends Controller
         if ((int) $file['size'] > self::MAX_UPLOAD_BYTES) {
             throw new ImportException(self::UPLOAD_MESSAGES['size']);
         }
-        if (strtolower(pathinfo((string) $file['name'], PATHINFO_EXTENSION)) !== 'json') {
+        if (!in_array($this->extension((string) $file['name']), self::UPLOAD_EXTENSIONS, true)) {
             throw new ImportException(self::UPLOAD_MESSAGES['extension']);
         }
 
@@ -181,6 +263,23 @@ final class ImportController extends Controller
         }
 
         return $content;
+    }
+
+    private function extension(string $fileName): string
+    {
+        return strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+    }
+
+    /**
+     * @return array{items: list<mixed>, source: string}|null
+     */
+    private function pendingUpload(): ?array
+    {
+        $pending = $this->session->get(self::PENDING_KEY);
+
+        return is_array($pending) && is_array($pending['items'] ?? null)
+            ? ['items' => array_values($pending['items']), 'source' => (string) ($pending['source'] ?? '')]
+            : null;
     }
 
     /**

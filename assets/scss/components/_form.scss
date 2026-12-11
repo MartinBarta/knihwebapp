@@ -161,12 +161,22 @@
 // Pole, které vyplní celou výšku buňky (anotace vedle 2×2 polí)
 .form-field--fill {
   @include from('lg') {
+    position: relative;
     display: flex;
     flex-direction: column;
 
     .input--textarea {
       flex: 1;
       min-height: 7rem;
+    }
+
+    // Počítadlo znaků na řádku s popiskem, aby spodní okraj pole lícoval
+    // se sousedními poli
+    .char-count {
+      position: absolute;
+      top: 0;
+      right: 0;
+      margin: 0;
     }
   }
 }

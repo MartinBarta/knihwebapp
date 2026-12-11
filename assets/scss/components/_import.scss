@@ -232,3 +232,53 @@
     color: $color-text-muted;
   }
 }
+
+// Náhled importu: tlačítka a stav každé knihy
+.import-preview {
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $space-3;
+    margin-bottom: $space-5;
+  }
+
+  &__nothing {
+    color: $color-text-muted;
+  }
+
+  &__empty {
+    color: $color-text-muted;
+  }
+
+  &__messages {
+    margin: $space-1 0 0;
+    padding-left: $space-4;
+    font-size: 0.875rem;
+    color: $color-danger;
+  }
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.125rem $space-2;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: $radius-sm;
+
+  &--new {
+    color: $color-success;
+    background-color: color.mix($color-success, #fff, 12%);
+  }
+
+  &--existing {
+    color: $color-text-muted;
+    background-color: $color-bg;
+  }
+
+  &--invalid {
+    color: $color-danger;
+    background-color: color.mix($color-danger, #fff, 10%);
+  }
+}

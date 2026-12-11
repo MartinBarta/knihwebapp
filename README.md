@@ -1,8 +1,8 @@
 # Knihovna – evidence knih
 
 Webová aplikace pro evidenci knih s veřejnou částí (seznam, detail, tisk) a administrací
-(přihlášení, přidání knihy, import z JSON). Napsaná v čistém PHP 8.3 bez frameworku,
-běží v Dockeru na Apache s MariaDB.
+(přihlášení, přidání knihy, import z CSV/Excelu nebo JSON). Napsaná v čistém PHP 8.3
+bez frameworku, běží v Dockeru na Apache s MariaDB.
 
 ![Seznam knih](docs/screenshots/seznam-knih.png)
 
@@ -52,7 +52,9 @@ docker compose down -v     # zastavení a smazání databáze (při dalším sta
 - **Přidání knihy** – kontrola údajů v prohlížeči i na serveru se stejnými hláškami, souhrn
   chyb s odkazy na pole, kontrola ISBN včetně kontrolní číslice, upozornění na duplicitu.
 - **Import z připraveného souboru** [`data/books.json`](data/books.json) (27 knih) jedním kliknutím.
-- **Import z vlastního JSON souboru** se vzorovým souborem ke stažení a nápovědou k formátu.
+- **Import vlastního seznamu knih** – tabulka z Excelu uložená jako **CSV**, nebo JSON.
+  Před uložením se zobrazí **náhled**: u každé knihy je vidět, zda se nahraje, přeskočí, nebo
+  má chybu. Vzorové soubory jsou ke stažení.
 
 ## Ukázky
 
@@ -70,7 +72,9 @@ docker compose down -v     # zastavení a smazání databáze (při dalším sta
 
 Import je v administraci pod tlačítkem **Importovat knihy** (`/admin/import`).
 
-- Před importem stránka ukáže, kolik knih ze souboru v evidenci chybí.
+- Před importem připraveného souboru stránka ukáže, kolik knih z něj v evidenci chybí.
+- **Vlastní soubor** (CSV nebo JSON) se nejdřív zobrazí v **náhledu** – do evidence se uloží
+  až po potvrzení.
 - **Knihy, které už v evidenci jsou** (stejný název a autor), **se přeskočí** – import jde spustit
   opakovaně. Když knihy smažete, import je vrátí.
 - Každá kniha prochází stejnou kontrolou jako formulář. Chybná kniha import nezastaví;
@@ -83,10 +87,28 @@ Import je v administraci pod tlačítkem **Importovat knihy** (`/admin/import`).
    knih a 5 se přeskočí.
 2. Spusťte import znovu – nic nepřibude, všech 27 se přeskočí.
 3. Smažte několik knih a importujte znovu – vrátí se jen ty smazané.
-4. Stáhněte **vzorový soubor**, upravte ho (třeba smažte autora u jedné knihy) a nahrajte ho –
-   uvidíte souhrn s chybou.
+4. Stáhněte **vzorovou tabulku (CSV)**, otevřete ji v Excelu, upravte (třeba smažte autora
+   u jedné knihy), uložte jako CSV a nahrajte – v náhledu uvidíte chybu u konkrétního řádku.
 
-Formát souboru – pole objektů, povinné jsou `title`, `author` a `year_published`:
+### CSV (tabulka z Excelu)
+
+První řádek obsahuje názvy sloupců, každý další řádek jednu knihu. Povinné sloupce jsou
+**Název**, **Autor** a **Rok vydání**; nepovinné Žánr, Hodnocení, Počet stran, ISBN a Anotace.
+
+```
+Název;Autor;Rok vydání;Žánr;Hodnocení
+Válka s mloky;Karel Čapek;1936;Sci-fi;5
+```
+
+- Na pořadí sloupců, velikosti písmen ani diakritice v záhlaví nezáleží
+  („Rok vydání“, „rok_vydani“ i „ROK“), neznámé sloupce se ignorují.
+- Oddělovač (středník z českého Excelu, čárka, tabulátor) a kódování (UTF-8 i Windows-1250
+  ze staršího Excelu) aplikace pozná sama.
+- Soubor bez záhlaví se čte v pořadí Název, Autor, Rok vydání, …
+
+### JSON
+
+Pole objektů, povinné jsou `title`, `author` a `year_published`:
 
 ```json
 [
@@ -144,7 +166,7 @@ Obnovení do výchozího stavu: `docker compose down -v && docker compose up -d`
 
 ## Testy
 
-Unit testy (PHPUnit) ověřují validaci knih a import z JSON. Import se testuje proti SQLite
+Unit testy (PHPUnit) ověřují validaci knih, čtení CSV a import. Import se testuje proti SQLite
 databázi v paměti, takže testy nepotřebují běžící MariaDB a nic nezmění v datech aplikace.
 
 ```bash
@@ -180,7 +202,7 @@ public/                 jediná složka dostupná z webu (index.php, CSS, JS, vz
 src/Core/               router, připojení k DB, šablony, session, CSRF
 src/Controller/         zpracování požadavků jednotlivých stránek
 src/Repository/         SQL dotazy (knihy, uživatelé, parametry seznamu)
-src/Service/            přihlášení, validace knihy, import z JSON
+src/Service/            přihlášení, validace knihy, čtení CSV, import
 templates/              HTML šablony (layout, stránky, opakovaně použitelné části)
 assets/scss/            zdrojové styly (proměnné, základ, layout, komponenty, tisk)
 data/books.json         připravené knihy k importu

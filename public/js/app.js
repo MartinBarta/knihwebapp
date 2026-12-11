@@ -142,7 +142,8 @@
     // Nahrávaný soubor: přípona a velikost (ušetří čekání na odeslání velkého souboru)
     if (field.type === 'file') {
       const file = field.files[0];
-      if (dataset.extension && !file.name.toLowerCase().endsWith(dataset.extension)) {
+      const extensions = (dataset.extension || '').split(',').filter(Boolean);
+      if (extensions.length > 0 && !extensions.some((ext) => file.name.toLowerCase().endsWith(ext))) {
         return dataset.errorExtension;
       }
       if (dataset.maxSize && file.size > Number(dataset.maxSize)) {

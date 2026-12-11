@@ -7,7 +7,8 @@
  * @var App\Service\ImportResult|null $result výsledek právě dokončeného importu
  * @var string $resultSource ze kterého souboru import proběhl
  * @var string|null $uploadError chyba u nahrávaného souboru
- * @var string $sampleUrl odkaz na vzorový soubor
+ * @var string $sampleCsvUrl odkaz na vzorový CSV soubor
+ * @var string $sampleJsonUrl odkaz na vzorový JSON soubor
  * @var int $maxUploadBytes
  * @var array{required: string, extension: string, size: string} $uploadMessages
  */
@@ -136,19 +137,27 @@ $booksAre = static fn (int $count): string => plural($count, 'kniha', 'knihy', '
 </section>
 
 <section class="import-card" aria-labelledby="upload-title">
-    <h2 class="import-card__title" id="upload-title">Vlastní soubor</h2>
+    <h2 class="import-card__title" id="upload-title">Vlastní seznam knih</h2>
     <p>
-        Nahrajte knihy z vlastního souboru JSON. Nejjednodušší je stáhnout vzorový soubor,
-        přepsat v něm údaje a nahrát ho zpět.
+        Máte seznam knih v Excelu? Uložte ho jako <strong>CSV</strong>
+        (Soubor → Uložit jako → CSV) a nahrajte ho sem. Aplikace pozná sloupce podle
+        záhlaví – Název, Autor, Rok vydání… – a před uložením ukáže náhled.
     </p>
 
     <p class="import-card__sample">
-        <a class="button button--secondary" href="<?= e($sampleUrl) ?>" download>
+        <a class="button button--secondary" href="<?= e($sampleCsvUrl) ?>" download>
             <svg class="button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/>
             </svg>
-            Stáhnout vzorový soubor
+            Vzorová tabulka (CSV pro Excel)
+        </a>
+        <a class="button button--secondary" href="<?= e($sampleJsonUrl) ?>" download>
+            <svg class="button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/>
+            </svg>
+            Vzorový JSON
         </a>
     </p>
 
@@ -156,37 +165,38 @@ $booksAre = static fn (int $count): string => plural($count, 'kniha', 'knihy', '
         <summary>Jak má soubor vypadat?</summary>
         <div class="import-format__body">
             <p>
-                Soubor obsahuje seznam knih v hranatých závorkách. Každá kniha je objekt ve složených
-                závorkách s těmito údaji (jiné údaje se ignorují):
+                <strong>CSV (tabulka):</strong> první řádek obsahuje názvy sloupců, každý další řádek
+                jednu knihu. Na pořadí sloupců ani na diakritice v záhlaví nezáleží, sloupce navíc
+                se ignorují. Oddělovač (středník nebo čárku) i kódování z Excelu aplikace pozná sama.
             </p>
             <div class="table-wrapper">
                 <table class="import-format__table">
                     <thead>
                         <tr>
-                            <th scope="col">Klíč</th>
+                            <th scope="col">Sloupec v CSV</th>
+                            <th scope="col">Klíč v JSON</th>
                             <th scope="col">Údaj</th>
                             <th scope="col">Povinný</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td><code>title</code></td><td>název knihy</td><td>ano</td></tr>
-                        <tr><td><code>author</code></td><td>autor (jméno a příjmení)</td><td>ano</td></tr>
-                        <tr><td><code>year_published</code></td><td>rok vydání, např. 1936</td><td>ano</td></tr>
-                        <tr><td><code>genre</code></td><td>žánr, např. Román</td><td>ne</td></tr>
-                        <tr><td><code>rating</code></td><td>hodnocení 1–5</td><td>ne</td></tr>
-                        <tr><td><code>pages</code></td><td>počet stran</td><td>ne</td></tr>
-                        <tr><td><code>isbn</code></td><td>ISBN-10 nebo ISBN-13, pomlčky nevadí</td><td>ne</td></tr>
-                        <tr><td><code>annotation</code></td><td>anotace, odstavce oddělte <code>\n\n</code></td><td>ne</td></tr>
+                        <tr><td>Název</td><td><code>title</code></td><td>název knihy</td><td>ano</td></tr>
+                        <tr><td>Autor</td><td><code>author</code></td><td>jméno a příjmení</td><td>ano</td></tr>
+                        <tr><td>Rok vydání</td><td><code>year_published</code></td><td>např. 1936</td><td>ano</td></tr>
+                        <tr><td>Žánr</td><td><code>genre</code></td><td>např. Román</td><td>ne</td></tr>
+                        <tr><td>Hodnocení</td><td><code>rating</code></td><td>1–5</td><td>ne</td></tr>
+                        <tr><td>Počet stran</td><td><code>pages</code></td><td>např. 288</td><td>ne</td></tr>
+                        <tr><td>ISBN</td><td><code>isbn</code></td><td>ISBN-10 nebo ISBN-13</td><td>ne</td></tr>
+                        <tr><td>Anotace</td><td><code>annotation</code></td><td>popis knihy</td><td>ne</td></tr>
                     </tbody>
                 </table>
             </div>
-            <p>Nejmenší možný soubor s jednou knihou:</p>
+            <p>Nejmenší možný soubor CSV s jednou knihou:</p>
+            <pre class="import-format__example"><code>Název;Autor;Rok vydání
+Robinson Crusoe;Daniel Defoe;1719</code></pre>
+            <p>Stejná kniha v JSON:</p>
             <pre class="import-format__example"><code>[
-  {
-    "title": "Robinson Crusoe",
-    "author": "Daniel Defoe",
-    "year_published": 1719
-  }
+  { "title": "Robinson Crusoe", "author": "Daniel Defoe", "year_published": 1719 }
 ]</code></pre>
         </div>
     </details>
@@ -197,24 +207,24 @@ $booksAre = static fn (int $count): string => plural($count, 'kniha', 'knihy', '
 
         <?= $this->partial('form-field', [
             'name' => 'file',
-            'label' => 'Soubor JSON',
+            'label' => 'Soubor CSV nebo JSON',
             'value' => '',
             'type' => 'file',
             'error' => $uploadError,
             'hint' => sprintf('Nejvýše 2 MB a %s najednou.', plural(App\Service\BookImporter::MAX_BOOKS, 'kniha', 'knihy', 'knih')),
             'attributes' => [
-                'accept' => '.json,application/json',
+                'accept' => '.csv,text/csv,.json,application/json',
                 'required' => true,
                 // Po neúspěšném nahrání se fokus vrátí rovnou na pole s chybou
                 'autofocus' => $uploadError !== null,
                 'data-max-size' => $maxUploadBytes,
-                'data-extension' => '.json',
+                'data-extension' => '.csv,.json',
                 'data-error-required' => $uploadMessages['required'],
                 'data-error-size' => $uploadMessages['size'],
                 'data-error-extension' => $uploadMessages['extension'],
             ],
         ]) ?>
 
-        <button class="button button--primary" type="submit" data-busy-text="Importuji…">Nahrát a importovat</button>
+        <button class="button button--primary" type="submit" data-busy-text="Načítám…">Nahrát a zobrazit náhled</button>
     </form>
 </section>

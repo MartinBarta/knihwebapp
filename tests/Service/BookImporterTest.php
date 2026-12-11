@@ -7,6 +7,7 @@ namespace App\Tests\Service;
 use App\Core\Database;
 use App\Repository\BookRepository;
 use App\Service\BookImporter;
+use App\Service\CsvBookReader;
 use App\Service\ImportException;
 use App\Service\ImportResult;
 use PDOException;
@@ -232,6 +233,38 @@ final class BookImporterTest extends TestCase
         );
         // Náhled nic neukládá
         self::assertSame(1, $this->countBooks());
+    }
+
+    #[TestDox('Náhled ukáže u každé knihy, zda je nová, už v evidenci, nebo má chybu')]
+    public function testAnalyze(): void
+    {
+        $this->importer->importJson($this->json([
+            ['title' => 'Krysař', 'author' => 'Viktor Dyk', 'year_published' => 1915],
+        ]));
+
+        $rows = $this->importer->analyze([
+            ['title' => 'Krysař', 'author' => 'Viktor Dyk', 'year_published' => '1915'],
+            ['title' => 'Máj', 'author' => 'Karel Hynek Mácha', 'year_published' => '1836'],
+            ['title' => 'Bez autora', 'year_published' => '2000'],
+        ]);
+
+        self::assertSame(['existing', 'new', 'invalid'], array_column($rows, 'status'));
+        self::assertSame([1, 2, 3], array_column($rows, 'position'));
+        self::assertSame(['Zadejte autora knihy.'], $rows[2]['messages']);
+        self::assertSame('1836', $rows[1]['year']);
+        // Náhled nic neukládá
+        self::assertSame(1, $this->countBooks());
+    }
+
+    #[TestDox('Knihy z CSV projdou stejným importem jako JSON')]
+    public function testCsvItemsImport(): void
+    {
+        $items = (new CsvBookReader())->parse("Název;Autor;Rok vydání;Hodnocení\nKrakatit;Karel Čapek;1924;4\n");
+
+        $result = $this->importer->import($items);
+
+        self::assertCount(1, $result->imported);
+        self::assertSame(4, (int) $this->db->pdo()->query("SELECT rating FROM books WHERE title = 'Krakatit'")->fetchColumn());
     }
 
     #[TestDox('Připravený soubor data/books.json je platný a obsahuje knihy bez duplicit')]

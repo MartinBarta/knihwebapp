@@ -33,4 +33,7 @@ return static function (Router $router): void {
     $router->get('/admin/import', [ImportController::class, 'show']);
     $router->post('/admin/import/pripravene', [ImportController::class, 'importPrepared']);
     $router->post('/admin/import/soubor', [ImportController::class, 'importUpload']);
+    $router->get('/admin/import/nahled', [ImportController::class, 'showPreview']);
+    $router->post('/admin/import/potvrdit', [ImportController::class, 'confirmUpload']);
+    $router->post('/admin/import/zrusit', [ImportController::class, 'cancelUpload']);
 };

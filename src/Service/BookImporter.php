@@ -88,28 +88,72 @@ final class BookImporter
      */
     public function preview(array $items): array
     {
-        $summary = ['total' => count($items), 'new' => 0, 'existing' => 0, 'invalid' => 0];
+        $statuses = array_count_values(array_column($this->analyze($items), 'status'));
+
+        return [
+            'total' => count($items),
+            'new' => $statuses['new'] ?? 0,
+            'existing' => $statuses['existing'] ?? 0,
+            'invalid' => $statuses['invalid'] ?? 0,
+        ];
+    }
+
+    /**
+     * Náhled každé knihy před importem – co se s ní stane, aniž by se cokoli uložilo.
+     *
+     * @param list<mixed> $items výstup parse() nebo CsvBookReader::parse()
+     * @return list<array{position: int, title: string, author: string, year: string,
+     *                    status: 'new'|'existing'|'invalid', messages: list<string>}>
+     */
+    public function analyze(array $items): array
+    {
+        $rows = [];
         $seen = [];
 
-        foreach ($items as $item) {
-            $result = is_array($item) ? $this->validator->validate($item) : null;
+        foreach ($items as $index => $item) {
+            $row = [
+                'position' => $index + 1,
+                'title' => '',
+                'author' => '',
+                'year' => '',
+                'status' => 'invalid',
+                'messages' => [],
+            ];
 
-            if ($result === null || !$result->isValid()) {
-                $summary['invalid']++;
+            if (!is_array($item) || array_is_list($item)) {
+                $row['messages'] = ['Položka není kniha – očekáván objekt ve složených závorkách {…}.'];
+                $rows[] = $row;
+                continue;
+            }
+
+            $result = $this->validator->validate($item);
+            $row['title'] = $result->data['title'];
+            $row['author'] = $result->data['author'];
+            $row['year'] = $this->displayValue($item['year_published'] ?? '');
+
+            if (!$result->isValid()) {
+                $row['messages'] = array_values($result->errors);
+                $rows[] = $row;
                 continue;
             }
 
             // Stejná kniha uvedená v souboru dvakrát se nahraje jen jednou
             $key = $this->duplicateKey($result->data);
             if (isset($seen[$key]) || $this->books->existsByTitleAndAuthor($result->data['title'], $result->data['author'])) {
-                $summary['existing']++;
+                $row['status'] = 'existing';
             } else {
-                $summary['new']++;
+                $row['status'] = 'new';
             }
             $seen[$key] = true;
+            $rows[] = $row;
         }
 
-        return $summary;
+        return $rows;
+    }
+
+    private function displayValue(mixed $value): string
+    {
+        return is_scalar($value) ? trim((string) $value) : '';
     }
 
     /**
