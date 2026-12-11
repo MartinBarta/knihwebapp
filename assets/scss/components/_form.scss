@@ -77,6 +77,13 @@
     font-weight: 600;
   }
 
+  // Hvězdička u povinného pole
+  &__required {
+    margin-left: 0.125rem;
+    font-weight: 700;
+    color: $color-danger;
+  }
+
   &__optional {
     font-weight: 400;
     color: $color-text-muted;
@@ -126,6 +133,42 @@
   @include from('md') {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  // Název a autor širší, rok úzký
+  &--basic {
+    @include from('lg') {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 2fr);
+    }
+  }
+
+  // Krátké doplňující údaje: na širokém displeji 2×2 vedle anotace
+  &--details {
+    @include from('md') {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
+
+// Doplňující údaje: vlevo krátká pole, vpravo anotace
+.form-details {
+  @include from('lg') {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: $space-5;
+  }
+}
+
+// Pole, které vyplní celou výšku buňky (anotace vedle 2×2 polí)
+.form-field--fill {
+  @include from('lg') {
+    display: flex;
+    flex-direction: column;
+
+    .input--textarea {
+      flex: 1;
+      min-height: 7rem;
+    }
+  }
 }
 
 // Skupina polí s nadpisem
@@ -144,6 +187,13 @@
     font-weight: 700;
     border-bottom: 1px solid $color-border;
   }
+
+  &__note {
+    font-family: $font-body;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: $color-text-muted;
+  }
 }
 
 .form-actions {
@@ -156,7 +206,9 @@
 
 // Stránka s formulářem – omezená šířka kvůli čitelnosti
 .form-page {
-  max-width: 44rem;
+  // Na šířku celého obsahu – pole jsou v řádcích vedle sebe, takže se
+  // formulář vejde na obrazovku bez zbytečného posouvání
+  max-width: none;
   padding: $space-5;
   background-color: $color-surface;
   border: 1px solid $color-border;
@@ -168,8 +220,25 @@
   }
 
   &__intro {
-    margin: $space-2 0 $space-6;
+    margin: $space-2 0 $space-5;
     color: $color-text-muted;
+  }
+
+  // Hustší svislé rozestupy, aby se celý formulář vešel na obrazovku
+  .form-section {
+    margin-bottom: $space-4;
+  }
+
+  .form-section__title {
+    margin-bottom: $space-3;
+  }
+
+  .form-field {
+    margin-bottom: $space-4;
+  }
+
+  .form-actions {
+    padding-top: $space-4;
   }
 }
 

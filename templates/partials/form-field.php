@@ -11,6 +11,9 @@
  * @var string|null $error
  * @var string|null $hint    nápověda pod popiskem
  * @var bool|null $optional  zobrazí „(nepovinné)“
+ *
+ * Povinné pole (atribut required) má u popisku červenou hvězdičku. Čtečka
+ * obrazovky ji nečte – povinnost oznámí sám atribut required.
  * @var string|null $type    text | textarea | select
  * @var array<string, string>|null $options možnosti pro select (hodnota → text)
  * @var array<string, string|int|bool>|null $attributes další atributy pole (inputmode, maxlength…)
@@ -23,6 +26,7 @@ $hint ??= null;
 $optional ??= false;
 $attributes ??= [];
 $modifier ??= '';
+$required = ($attributes['required'] ?? false) === true;
 
 $describedBy = array_filter([
     $hint !== null ? $name . '-hint' : null,
@@ -49,6 +53,9 @@ $commonAttributes = sprintf(
 <div class="form-field <?= e($modifier) ?><?= $error !== null ? ' form-field--error' : '' ?>">
     <label class="form-field__label" for="<?= e($name) ?>">
         <?= e($label) ?>
+        <?php if ($required): ?>
+            <span class="form-field__required" aria-hidden="true">*</span>
+        <?php endif; ?>
         <?php if ($optional): ?>
             <span class="form-field__optional">(nepovinné)</span>
         <?php endif; ?>

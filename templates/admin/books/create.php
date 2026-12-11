@@ -83,7 +83,10 @@ $field = fn (string $name, array $options = []): string => $this->partial('form-
 
 <div class="form-page">
     <h1>Přidat knihu</h1>
-    <p class="form-page__intro">Vyplňte údaje o knize. Povinné jsou jen název, autor a rok vydání.</p>
+    <p class="form-page__intro">
+        Vyplňte údaje o knize. Povinná pole jsou označená <span class="form-field__required" aria-hidden="true">*</span>
+        <span class="visually-hidden">hvězdičkou</span> – stačí název, autor a rok vydání.
+    </p>
 
     <?php if ($errors !== []): ?>
         <?php // Souhrn chyb nahoře s odkazy přímo na chybná pole ?>
@@ -107,49 +110,27 @@ $field = fn (string $name, array $options = []): string => $this->partial('form-
         <fieldset class="form-section">
             <legend class="form-section__title">Základní údaje</legend>
 
-            <?= $field('title', ['attributes' => ['autocomplete' => 'off']]) ?>
-            <?= $field('author', [
-                'hint' => 'Jméno a příjmení, např. Karel Čapek.',
-                'attributes' => ['autocomplete' => 'off'],
-            ]) ?>
-            <?= $field('year_published', [
-                'hint' => 'Rok prvního vydání, např. 1936.',
-                'modifier' => 'form-field--narrow',
-                'attributes' => ['inputmode' => 'numeric', 'autocomplete' => 'off'],
-            ]) ?>
+            <?php // Na širokém displeji vedle sebe, aby formulář nebyl zbytečně dlouhý ?>
+            <div class="form-grid form-grid--basic">
+                <?= $field('title', [
+                    'hint' => 'Celý název, např. Válka s mloky.',
+                    'attributes' => ['autocomplete' => 'off'],
+                ]) ?>
+                <?= $field('author', [
+                    'hint' => 'Jméno a příjmení, např. Karel Čapek.',
+                    'attributes' => ['autocomplete' => 'off'],
+                ]) ?>
+                <?= $field('year_published', [
+                    'hint' => 'Např. 1936.',
+                    'attributes' => ['inputmode' => 'numeric', 'autocomplete' => 'off'],
+                ]) ?>
+            </div>
         </fieldset>
 
         <fieldset class="form-section">
-            <legend class="form-section__title">Doplňující údaje</legend>
-
-            <div class="form-grid">
-                <?= $field('genre', [
-                    'optional' => true,
-                    'hint' => 'Vyberte z nabídky nebo napište nový.',
-                    'attributes' => ['list' => 'genre-options', 'autocomplete' => 'off'],
-                ]) ?>
-                <?= $field('rating', [
-                    'optional' => true,
-                    'type' => 'select',
-                    'options' => [
-                        '' => 'Bez hodnocení',
-                        '5' => '★★★★★  5 – výborná',
-                        '4' => '★★★★☆  4 – velmi dobrá',
-                        '3' => '★★★☆☆  3 – dobrá',
-                        '2' => '★★☆☆☆  2 – slabší',
-                        '1' => '★☆☆☆☆  1 – nedoporučuji',
-                    ],
-                ]) ?>
-                <?= $field('pages', [
-                    'optional' => true,
-                    'attributes' => ['inputmode' => 'numeric', 'autocomplete' => 'off'],
-                ]) ?>
-                <?= $field('isbn', [
-                    'optional' => true,
-                    'hint' => '10 nebo 13 číslic, pomlčky nevadí.',
-                    'attributes' => ['autocomplete' => 'off', 'spellcheck' => 'false'],
-                ]) ?>
-            </div>
+            <legend class="form-section__title">
+                Doplňující údaje <span class="form-section__note">(nepovinné)</span>
+            </legend>
 
             <datalist id="genre-options">
                 <?php foreach ($genres as $genre): ?>
@@ -157,12 +138,42 @@ $field = fn (string $name, array $options = []): string => $this->partial('form-
                 <?php endforeach; ?>
             </datalist>
 
-            <?= $field('annotation', [
-                'optional' => true,
-                'type' => 'textarea',
-                'hint' => 'Krátký popis děje nebo obsahu. Odstavce oddělte prázdným řádkem.',
-                'attributes' => ['rows' => 6],
-            ]) ?>
+            <?php // Krátké údaje 2×2 vlevo, anotace vpravo – formulář se vejde na obrazovku ?>
+            <div class="form-details">
+                <div class="form-grid form-grid--details">
+                    <?= $field('genre', [
+                        'hint' => 'Z nabídky nebo nový.',
+                        'attributes' => ['list' => 'genre-options', 'autocomplete' => 'off'],
+                    ]) ?>
+                    <?= $field('rating', [
+                        'hint' => 'Od 1 do 5 hvězdiček.',
+                        'type' => 'select',
+                        'options' => [
+                            '' => 'Bez hodnocení',
+                            '5' => '★★★★★  5 – výborná',
+                            '4' => '★★★★☆  4 – velmi dobrá',
+                            '3' => '★★★☆☆  3 – dobrá',
+                            '2' => '★★☆☆☆  2 – slabší',
+                            '1' => '★☆☆☆☆  1 – nedoporučuji',
+                        ],
+                    ]) ?>
+                    <?= $field('pages', [
+                        'hint' => 'Např. 288.',
+                        'attributes' => ['inputmode' => 'numeric', 'autocomplete' => 'off'],
+                    ]) ?>
+                    <?= $field('isbn', [
+                        'hint' => '10 nebo 13 číslic.',
+                        'attributes' => ['autocomplete' => 'off', 'spellcheck' => 'false'],
+                    ]) ?>
+                </div>
+
+                <?= $field('annotation', [
+                    'type' => 'textarea',
+                    'hint' => 'Krátký popis děje. Odstavce oddělte prázdným řádkem.',
+                    'modifier' => 'form-field--fill',
+                    'attributes' => ['rows' => 4],
+                ]) ?>
+            </div>
         </fieldset>
 
         <div class="form-actions">
