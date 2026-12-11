@@ -15,7 +15,8 @@ $compact ??= false;
     <span class="rating<?= $compact ? ' rating--compact' : '' ?>" role="img" aria-label="Hodnocení <?= e($rating) ?> z 5">
         <?php // Prázdná hvězdička má i jiný tvar (☆) – rozdíl tak není jen v barvě ?>
         <?php for ($star = 1; $star <= 5; $star++): ?>
-            <span class="rating__star<?= $star <= $rating ? ' rating__star--filled' : '' ?>" aria-hidden="true"><?= $star <= $rating ? '★' : '☆' ?></span>
+            <?php $filled = $star <= $rating; ?>
+            <span class="rating__star<?= $filled ? ' rating__star--filled' : '' ?>" aria-hidden="true"><?= $filled ? '★' : '☆' ?></span>
         <?php endfor; ?>
         <?php if (!$compact): ?>
             <span class="rating__value" aria-hidden="true"><?= e($rating) ?>/5</span>

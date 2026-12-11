@@ -25,6 +25,21 @@
     }
   }
 
+  // Tlačítka se vzorovými soubory – stejně široká vedle sebe
+  &__samples {
+    display: grid;
+    gap: $space-3;
+    margin: $space-4 0;
+
+    @include from('sm') {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .button {
+      width: 100%;
+    }
+  }
+
   &__warning {
     margin-top: $space-4;
     font-size: 0.875rem;
@@ -89,10 +104,19 @@
     }
   }
 
+  .table-wrapper {
+    margin-bottom: $space-4;
+    box-shadow: none;
+  }
+
   &__table {
     width: 100%;
-    margin-bottom: $space-4;
     border-collapse: collapse;
+
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
 
     th,
     td {
@@ -243,10 +267,7 @@
     margin-bottom: $space-5;
   }
 
-  &__nothing {
-    color: $color-text-muted;
-  }
-
+  &__nothing,
   &__empty {
     color: $color-text-muted;
   }
@@ -259,6 +280,7 @@
   }
 }
 
+// Štítek se stavem knihy v náhledu (nová / už v evidenci / chyba)
 .status-badge {
   display: inline-block;
   padding: 0.125rem $space-2;

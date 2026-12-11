@@ -14,6 +14,10 @@ $statusLabels = [
     'existing' => 'Už v evidenci',
     'invalid' => 'Chyba',
 ];
+
+// Chybějící název nebo autor zobrazíme pomlčkou
+$orDash = static fn (string $value): string =>
+    $value !== '' ? e($value) : '<span class="import-preview__empty">—</span>';
 ?>
 <nav class="back-nav" aria-label="Navigace zpět">
     <a class="back-link" href="/admin/import"><span aria-hidden="true">←</span> Zpět na import</a>
@@ -77,13 +81,15 @@ $statusLabels = [
             </thead>
             <tbody>
                 <?php foreach ($rows as $row): ?>
-                    <tr class="import-preview__row--<?= e($row['status']) ?>">
+                    <tr>
                         <td class="book-table__year"><?= e($row['position']) ?></td>
-                        <td class="book-table__title"><?= $row['title'] !== '' ? e($row['title']) : '<span class="import-preview__empty">—</span>' ?></td>
-                        <td><?= $row['author'] !== '' ? e($row['author']) : '<span class="import-preview__empty">—</span>' ?></td>
+                        <td class="book-table__title"><?= $orDash($row['title']) ?></td>
+                        <td><?= $orDash($row['author']) ?></td>
                         <td class="book-table__year"><?= e($row['year']) ?></td>
                         <td>
-                            <span class="status-badge status-badge--<?= e($row['status']) ?>"><?= e($statusLabels[$row['status']] ?? $row['status']) ?></span>
+                            <span class="status-badge status-badge--<?= e($row['status']) ?>">
+                                <?= e($statusLabels[$row['status']]) ?>
+                            </span>
                             <?php if ($row['messages'] !== []): ?>
                                 <ul class="import-preview__messages">
                                     <?php foreach ($row['messages'] as $message): ?>

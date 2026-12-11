@@ -5,25 +5,23 @@
  * Nápověda i chyba jsou s polem propojené přes aria-describedby, takže je
  * čtečka obrazovky přečte spolu s polem. Chybné pole má aria-invalid="true".
  *
+ * Povinné pole (atribut required) má u popisku červenou hvězdičku. Čtečka
+ * obrazovky ji nečte – povinnost oznámí sám atribut required.
+ *
  * @var string $name     název pole (a zároveň id)
  * @var string $label
  * @var string $value
  * @var string|null $error
  * @var string|null $hint    nápověda pod popiskem
- * @var bool|null $optional  zobrazí „(nepovinné)“
- *
- * Povinné pole (atribut required) má u popisku červenou hvězdičku. Čtečka
- * obrazovky ji nečte – povinnost oznámí sám atribut required.
  * @var string|null $type    text | textarea | select
  * @var array<string, string>|null $options možnosti pro select (hodnota → text)
  * @var array<string, string|int|bool>|null $attributes další atributy pole (inputmode, maxlength…)
- * @var string|null $modifier třída pro šířku pole (např. form-field--narrow)
+ * @var string|null $modifier třída pro šířku pole (např. form-field--fill)
  */
 
 $type ??= 'text';
 $error ??= null;
 $hint ??= null;
-$optional ??= false;
 $attributes ??= [];
 $modifier ??= '';
 $required = ($attributes['required'] ?? false) === true;
@@ -55,9 +53,6 @@ $commonAttributes = sprintf(
         <?= e($label) ?>
         <?php if ($required): ?>
             <span class="form-field__required" aria-hidden="true">*</span>
-        <?php endif; ?>
-        <?php if ($optional): ?>
-            <span class="form-field__optional">(nepovinné)</span>
         <?php endif; ?>
     </label>
 

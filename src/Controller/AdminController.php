@@ -73,11 +73,12 @@ final class AdminController extends Controller
         $result = (new BookValidator())->validate($input);
         $errors = $result->errors;
 
-        if ($result->isValid() && $this->repository()->existsByTitleAndAuthor($result->data['title'], $result->data['author'])) {
+        $book = $result->data;
+        if ($result->isValid() && $this->repository()->existsByTitleAndAuthor($book['title'], $book['author'])) {
             $errors['title'] = sprintf(
                 'Kniha „%s“ od autora %s už v evidenci je.',
-                $result->data['title'],
-                $result->data['author'],
+                $book['title'],
+                $book['author'],
             );
         }
 
@@ -86,7 +87,7 @@ final class AdminController extends Controller
         }
 
         try {
-            $this->repository()->create($result->data);
+            $this->repository()->create($book);
         } catch (PDOException $e) {
             // Stejnou knihu mohl mezitím uložit někdo jiný (unikátní klíč title + author)
             if ($e->getCode() !== '23000') {
@@ -98,7 +99,7 @@ final class AdminController extends Controller
             ]);
         }
 
-        $this->session->flash('success', sprintf('Kniha „%s“ byla přidána do evidence.', $result->data['title']));
+        $this->session->flash('success', sprintf('Kniha „%s“ byla přidána do evidence.', $book['title']));
 
         return $this->redirect('/admin');
     }

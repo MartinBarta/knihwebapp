@@ -9,7 +9,7 @@ use JsonException;
 use PDOException;
 
 /**
- * Import knih z JSON souboru.
+ * Import knih z JSON nebo CSV souboru (CSV čte CsvBookReader).
  *
  * - Každá kniha prochází stejnou kontrolou jako formulář (BookValidator).
  * - Kniha se stejným názvem a autorem, jaká už v evidenci je, se přeskočí.
@@ -25,6 +25,8 @@ final class BookImporter
 {
     /** Ochrana proti obřím souborům – import běží v rámci jednoho požadavku */
     public const MAX_BOOKS = 1000;
+
+    private const NOT_A_BOOK = 'Položka není kniha – očekáván objekt ve složených závorkách {…}.';
 
     public function __construct(
         private readonly BookRepository $books,
@@ -88,13 +90,23 @@ final class BookImporter
      */
     public function preview(array $items): array
     {
-        $statuses = array_count_values(array_column($this->analyze($items), 'status'));
+        return ['total' => count($items)] + self::countStatuses($this->analyze($items));
+    }
+
+    /**
+     * Spočítá knihy v náhledu podle stavu.
+     *
+     * @param list<array{status: string}> $rows výstup analyze()
+     * @return array{new: int, existing: int, invalid: int}
+     */
+    public static function countStatuses(array $rows): array
+    {
+        $counts = array_count_values(array_column($rows, 'status'));
 
         return [
-            'total' => count($items),
-            'new' => $statuses['new'] ?? 0,
-            'existing' => $statuses['existing'] ?? 0,
-            'invalid' => $statuses['invalid'] ?? 0,
+            'new' => $counts['new'] ?? 0,
+            'existing' => $counts['existing'] ?? 0,
+            'invalid' => $counts['invalid'] ?? 0,
         ];
     }
 
@@ -121,7 +133,7 @@ final class BookImporter
             ];
 
             if (!is_array($item) || array_is_list($item)) {
-                $row['messages'] = ['Položka není kniha – očekáván objekt ve složených závorkách {…}.'];
+                $row['messages'] = [self::NOT_A_BOOK];
                 $rows[] = $row;
                 continue;
             }
@@ -139,11 +151,9 @@ final class BookImporter
 
             // Stejná kniha uvedená v souboru dvakrát se nahraje jen jednou
             $key = $this->duplicateKey($result->data);
-            if (isset($seen[$key]) || $this->books->existsByTitleAndAuthor($result->data['title'], $result->data['author'])) {
-                $row['status'] = 'existing';
-            } else {
-                $row['status'] = 'new';
-            }
+            $exists = isset($seen[$key])
+                || $this->books->existsByTitleAndAuthor($result->data['title'], $result->data['author']);
+            $row['status'] = $exists ? 'existing' : 'new';
             $seen[$key] = true;
             $rows[] = $row;
         }
@@ -151,16 +161,11 @@ final class BookImporter
         return $rows;
     }
 
-    private function displayValue(mixed $value): string
-    {
-        return is_scalar($value) ? trim((string) $value) : '';
-    }
-
     /**
      * Nahraje knihy do evidence. Vše běží v jedné transakci – při výpadku
      * databáze se nenahraje nic a import jde bezpečně zopakovat.
      *
-     * @param list<mixed> $items výstup parse()
+     * @param list<mixed> $items výstup parse() nebo CsvBookReader::parse()
      */
     public function import(array $items): ImportResult
     {
@@ -176,7 +181,7 @@ final class BookImporter
                     $errors[] = [
                         'position' => $position,
                         'label' => sprintf('Kniha č. %d', $position),
-                        'messages' => ['Položka není kniha – očekáván objekt ve složených závorkách {…}.'],
+                        'messages' => [self::NOT_A_BOOK],
                     ];
                     continue;
                 }
@@ -239,6 +244,12 @@ final class BookImporter
         }
 
         return sprintf('Kniha č. %d „%s“', $position, mb_strimwidth($title, 0, 80, '…'));
+    }
+
+    /** Hodnota ze souboru pro zobrazení v náhledu (i když neprošla kontrolou) */
+    private function displayValue(mixed $value): string
+    {
+        return is_scalar($value) ? trim((string) $value) : '';
     }
 
     /**

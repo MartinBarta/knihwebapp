@@ -78,7 +78,9 @@ $to = $query->offset() + count($books);
                         </td>
                         <td class="book-table__author"><?= e($book['author']) ?></td>
                         <td class="book-table__year"><?= e($book['year_published']) ?></td>
-                        <td class="book-table__nowrap book-table__optional-md"><?= $this->partial('rating', ['rating' => $book['rating'], 'compact' => true]) ?></td>
+                        <td class="book-table__nowrap book-table__optional-md">
+                            <?= $this->partial('rating', ['rating' => $book['rating'], 'compact' => true]) ?>
+                        </td>
                         <td class="book-table__nowrap book-table__optional-lg">
                             <time datetime="<?= e(date('Y-m-d', strtotime($book['created_at']))) ?>">
                                 <?= e(date('j. n. Y', strtotime($book['created_at']))) ?>

@@ -123,17 +123,12 @@ final class ImportController extends Controller
         }
 
         $rows = $this->importer()->analyze($pending['items']);
-        $counts = array_count_values(array_column($rows, 'status'));
 
         return $this->render('admin/import/preview', [
             'title' => 'Náhled importu',
             'source' => $pending['source'],
             'rows' => $rows,
-            'counts' => [
-                'new' => $counts['new'] ?? 0,
-                'existing' => $counts['existing'] ?? 0,
-                'invalid' => $counts['invalid'] ?? 0,
-            ],
+            'counts' => BookImporter::countStatuses($rows),
         ]);
     }
 

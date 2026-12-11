@@ -33,7 +33,8 @@ $booksAre = static fn (int $count): string => plural($count, 'kniha', 'knihy', '
 
 <?php if ($result !== null): ?>
     <?php // Po importu dostane souhrn fokus (app.js), aby ho čtečka obrazovky hned přečetla ?>
-    <section class="import-result<?= $result->errors !== [] ? ' import-result--with-errors' : '' ?>" id="vysledek" tabindex="-1" aria-labelledby="import-result-title" data-autofocus>
+    <section class="import-result<?= $result->errors !== [] ? ' import-result--with-errors' : '' ?>"
+             id="vysledek" tabindex="-1" aria-labelledby="import-result-title" data-autofocus>
         <h2 class="import-result__title" id="import-result-title">
             <?= $result->errors === [] ? 'Import dokončen' : 'Import dokončen s chybami' ?>
         </h2>
@@ -144,7 +145,7 @@ $booksAre = static fn (int $count): string => plural($count, 'kniha', 'knihy', '
         záhlaví – Název, Autor, Rok vydání… – a před uložením ukáže náhled.
     </p>
 
-    <p class="import-card__sample">
+    <div class="import-card__samples">
         <a class="button button--secondary" href="<?= e($sampleCsvUrl) ?>" download>
             <svg class="button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -159,7 +160,7 @@ $booksAre = static fn (int $count): string => plural($count, 'kniha', 'knihy', '
             </svg>
             Vzorový JSON
         </a>
-    </p>
+    </div>
 
     <details class="import-details import-format">
         <summary>Jak má soubor vypadat?</summary>
