@@ -19,7 +19,7 @@ Napsaná v čistém PHP 8.3 bez frameworku, běží v Dockeru na Apache s MariaD
 - [Co aplikace umí](#co-aplikace-umí)
 - [Import knih](#import-knih)
 - [Technické řešení](#technické-řešení)
-- [Pro vývojáře](#pro-vývojáře)
+- [Struktura projektu](#struktura-projektu)
 
 ---
 
@@ -237,47 +237,7 @@ Pole objektů s klíči z tabulky výše:
 
 ---
 
-## Pro vývojáře
-
-### Testy
-
-Unit testy (PHPUnit) ověřují validaci knih, čtení CSV a import. Import se testuje proti SQLite
-databázi v paměti, takže testy nepotřebují běžící MariaDB a nezmění data aplikace.
-
-```bash
-docker compose exec app composer test
-docker compose exec app composer test -- --testdox   # čitelný výpis testů
-```
-
-### Úprava stylů (SCSS)
-
-Zdrojové styly jsou v `assets/scss/`. Zkompilované CSS (`public/css/app.css`) je přímo
-v repozitáři, takže ke spuštění aplikace Node.js potřeba není. Jen při úpravě stylů:
-
-```bash
-npm install
-npm run watch:css   # průběžná kompilace při vývoji
-npm run build:css   # finální minifikované CSS
-```
-
-### Databáze
-
-Tabulky a ukázková data vytvoří při prvním startu (prázdná databáze) SQL skripty ve složce
-[`docker/db/`](docker/db):
-
-| Soubor | Obsah |
-|---|---|
-| `01-schema.sql` | tabulky `books` a `users` |
-| `02-seed.sql` | administrátor a 5 ukázkových knih |
-
-Obnovení do výchozího stavu:
-
-```bash
-docker compose down -v
-docker compose up -d
-```
-
-### Struktura projektu
+## Struktura projektu
 
 ```
 knihwebapp/
